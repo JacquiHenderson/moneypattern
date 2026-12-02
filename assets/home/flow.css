@@ -72,6 +72,9 @@ p{margin:0}
 .header-in{display:flex;align-items:center;gap:40px;height:72px}
 .wordmark{display:inline-flex;align-items:center;gap:10px;font:400 21px/1 var(--serif);letter-spacing:-.01em;color:var(--text)}
 .mark{flex:none;width:30px;height:30px;border-radius:8px}
+/* Top navigation: the MoneyPattern name set large */
+.site-header .wordmark{font-size:31px;gap:12px}
+.site-header .wordmark .mark{width:36px;height:36px}
 .nav{display:flex;gap:32px;margin-left:auto}
 .nav a{font-size:14px;color:var(--muted);transition:color .2s}
 .nav a:hover{color:var(--text)}
@@ -326,6 +329,8 @@ p{margin:0}
   .nav,.nav-cta{display:none}
   .menu-toggle{display:block;margin-left:auto}
   .header-in{height:60px}
+  .site-header .wordmark{font-size:27px;gap:10px}
+  .site-header .wordmark .mark{width:32px;height:32px}
   .display{font-size:clamp(46px,13vw,64px)}
   .btn-row .btn{flex:1 1 100%;justify-content:center}
   .hero-foot{flex-direction:column;gap:10px;margin-top:32px}
