@@ -363,6 +363,8 @@ p{margin:0}
 .page-how .how-hero + .step{border-top:0}
 /* the hero no longer ends with a strip of labels, so it needs its own space below the phone */
 .page-home .hero{padding-bottom:clamp(40px,5vw,64px)}
+/* Home heading: sized so "money pattern." stays on one line beside the phone (three lines in all) */
+@media (min-width:901px){.page-home .hero .display{font-size:clamp(56px,6.6vw,92px)}.page-home .hero .display .nb{white-space:nowrap}}
 .page-how .plans,.page-home .plans{background:none;border-top:1px solid var(--line)}
 .how-hero{position:relative;padding-block:clamp(150px,17vw,230px) clamp(72px,9vw,128px);overflow:hidden;isolation:isolate}
 .how-hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(40px,7vw,120px);align-items:end}
