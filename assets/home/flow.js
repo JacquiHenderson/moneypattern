@@ -265,8 +265,7 @@
   /* ---------- Pinned scenes ---------- */
   var scenes = [].slice.call(document.querySelectorAll('[data-scene]')).map(function (el) {
     var n = parseInt(el.getAttribute('data-scene'), 10);
-    el.style.height = 'calc(100svh + ' + (n * 60) + 'svh)';
-    return { el: el, n: n, step: -1, rows: el.querySelectorAll('.row'), sets: el.querySelectorAll('.chat-set'), dial: dials.get(el.querySelector('.dial-pattern')) };
+    return { el: el, n: n, step: -1, flow: el.classList.contains('scene-day'), rows: el.querySelectorAll('.row'), sets: el.querySelectorAll('.chat-set'), dial: dials.get(el.querySelector('.dial-pattern')) };
   });
   var dialName = document.getElementById('dial-name');
   function setStep(sc, k) {
@@ -283,6 +282,34 @@
     }
   }
 
+  /* On phones and tablets the "week with Rai" scene is not pinned (see flow.css). It sits in the page at
+     full size and runs through its three moments by itself while on screen; tapping a moment shows it. */
+  var flowMq = window.matchMedia('(max-width:900px)');
+  function runScene(sc) {
+    clearInterval(sc.timer); sc.timer = null;
+    if (sc.auto && sc.seen && !reduce) sc.timer = setInterval(function () { setStep(sc, (sc.step + 1) % sc.n); }, 4500);
+  }
+  function layoutScenes() {
+    scenes.forEach(function (sc) {
+      sc.auto = sc.flow && flowMq.matches;
+      sc.el.style.height = sc.auto ? '' : 'calc(100svh + ' + (sc.n * 60) + 'svh)';
+      if (sc.auto && sc.step < 0) setStep(sc, 0);
+      runScene(sc);
+    });
+  }
+  scenes.forEach(function (sc) {
+    if (!sc.flow) return;
+    sc.rows.forEach(function (r, i) {
+      r.addEventListener('click', function () { if (sc.auto) { setStep(sc, i); runScene(sc); } });
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { sc.seen = es[0].isIntersecting; runScene(sc); }, { threshold: .35 }).observe(sc.el.querySelector('.scene-visual'));
+    } else { sc.seen = true; }
+  });
+  layoutScenes();
+  function relayout() { layoutScenes(); onScroll(); }
+  if (flowMq.addEventListener) flowMq.addEventListener('change', relayout); else if (flowMq.addListener) flowMq.addListener(relayout);
+
   var ticking = false;
   function onScroll() {
     ticking = false;
@@ -297,6 +324,7 @@
     }
 
     scenes.forEach(function (sc) {
+      if (sc.auto) return;
       var rect = sc.el.getBoundingClientRect();
       var p = Math.min(.9999, Math.max(0, -rect.top / (rect.height - vh)));
       setStep(sc, Math.floor(p * sc.n));

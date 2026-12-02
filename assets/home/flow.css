@@ -288,16 +288,21 @@ p{margin:0}
   .scene-grid{grid-template-columns:1fr;gap:28px;align-content:center}
   .scene-copy .h2{font-size:clamp(30px,8vw,44px)}
   .rows{margin-top:24px}
-  .scene-day .scene-grid{grid-template-rows:auto auto}
-  .scene-day .scene-visual{order:-1}
-  .scene-day .notif{left:auto;right:50%;bottom:-4px;width:min(270px,78vw);padding:11px 13px;border-radius:18px;font-size:12.5px;gap:10px}
-  .scene-day .notif .rai-mini{width:28px;height:28px;border-radius:8px}
-  .phone-chat{width:220px;aspect-ratio:auto;height:min(440px,50svh)}
-  .day-glow{width:360px;height:360px}
-  .scene-day .row{padding:12px 0;grid-template-columns:92px 1fr}
-  .scene-day .row:not(.is-on) .row-v{font-size:0}
-  .scene-day .row:not(.is-on) .row-v b{font-size:15px}
-  .scene-day .fine{display:none}
+  /* A week with Rai is not pinned on phones and tablets. It sits in the page: heading, the phone at its
+     real proportions, then the three moments. flow.js runs through the moments by itself. */
+  .scene-day{height:auto!important}
+  .scene-day .scene-pin{position:static;height:auto;display:block;padding:clamp(64px,10vw,96px) 0}
+  .scene-day .scene-grid{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .scene-day .scene-copy{display:contents}
+  .scene.scene-day .label{display:block;margin-bottom:18px}
+  .scene-day .scene-copy .h2{font-size:clamp(36px,6vw,48px)}
+  .scene-day .scene-visual{order:1;margin-top:44px}
+  .scene-day .rows{order:2;margin-top:56px;max-width:none}
+  .scene-day .fine{order:3}
+  .phone-chat{width:min(290px,74vw)}
+  .day-glow{width:min(440px,100vw);height:min(440px,100vw)}
+  .scene-day .notif{left:auto;right:50%;bottom:-22px;width:min(300px,84vw)}
+  .scene-day .row{padding:16px 0;grid-template-columns:92px 1fr;cursor:pointer}
   .scene-patterns .scene-visual{order:-1}
   .scene-patterns .scene-pin{padding-block:88px 72px;align-items:flex-start}
   .dial-pattern{width:min(240px,56vw)}
@@ -341,22 +346,12 @@ p{margin:0}
   .scene-grid{gap:20px}
   .scene-copy .h2{font-size:30px}
   .rows{margin-top:16px}
-  .scene-day .phone-chat{width:200px;height:38svh;border-radius:36px;padding:7px}
-  .scene-day .phone-chat .phone-screen{border-radius:30px}
   .chips .chip{white-space:nowrap;font-size:11px;padding:6px 10px}
-  .scene-day .chat{padding:44px 10px 12px}
-  .scene-day .bub{font-size:12px;padding:8px 11px}
-  .scene-day .chat-head{padding-bottom:8px}
-  .scene-day .chat-set{gap:6px;padding-top:10px}
-  .scene-day .dial-progress{width:44px;height:44px}
-  .scene-day .chat-input{display:none}
-  .scene-day .chat-card{padding:8px 12px 8px 8px}
   .dial-pattern{width:min(190px,48vw)}
   .dial-name{font-size:24px;margin-top:8px}
   .rows-tight .row{padding:7px 0}
 }
 @media (max-height:700px) and (max-width:900px){
-  .scene-day .phone-chat{height:46svh}
   .dial-pattern{width:180px}
 }
 
