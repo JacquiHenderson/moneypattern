@@ -521,8 +521,6 @@ p{margin:0}
 .safe-card{background:#fff;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px}
 .safe-card h3{margin:0;font:500 18px/1.35 var(--sans)}
 .safe-card p{font-size:15px;line-height:1.5;color:var(--muted)}
-.safe-sub{margin-top:clamp(48px,6vw,72px)}
-.safe-tech{margin-top:20px}
 .safe-tech .safe-card{padding:26px}
 .safe-ico{width:42px;height:42px;margin-bottom:12px;border:1px solid var(--line);border-radius:11px;display:grid;place-items:center;color:var(--plum)}
 .safe-ico svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
