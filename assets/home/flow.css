@@ -458,7 +458,7 @@ p{margin:0}
 .team-head .lede{max-width:34em;margin-top:18px}
 .founder{display:grid;grid-template-columns:minmax(0,.9fr) 1fr;background:var(--bg);border-radius:28px;overflow:hidden;margin-top:44px}
 .founder-photo{position:relative;min-height:520px}
-.founder-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 16%}
+.founder-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
 .founder-copy{padding:clamp(28px,4.4vw,64px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px}
 .founder-copy>p:not(.label):not(.founder-pull){font-size:clamp(17px,1.35vw,19px);line-height:1.55;max-width:34em}
 .founder-copy .label{margin:0}
