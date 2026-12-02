@@ -506,7 +506,8 @@ p{margin:0}
 .why-rai p{font-size:18px;line-height:1.55;color:var(--muted);max-width:38em}
 .stone-wrap{display:grid;place-items:center}
 .stone{width:min(360px,64vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#EFE8DC,#A69786);display:grid;place-items:center}
-.stone::after{content:"";width:26%;height:26%;border-radius:50%;background:var(--plum)}
+/* The hole in the stone carries the Rai brand mark (its ground is the same plum as the band) */
+.stone img{width:32%;height:32%;border-radius:50%;object-fit:cover;background:var(--plum)}
 
 /* Why now */
 .whynow-head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,96px);align-items:end}
