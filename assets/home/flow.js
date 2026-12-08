@@ -240,13 +240,19 @@
   }
 
   /* ---------- Phone videos: recorded walks through the app ----------
-     Each plays only while it is on screen; with reduced motion it stays on its first screen.
-     The hero starts as soon as it shows; the others wait until the phone is mostly in view. */
+     Each plays only while it is on screen; with reduced motion it stays on a still screen.
+     The hero starts as soon as it shows; the others wait until the phone is mostly in view.
+     The hero reel opens on the Rai mark, so its poster is that opening frame. Where it cannot play
+     (reduced motion, or autoplay refused, as in Low Power Mode) data-still names an app screen to show instead. */
   document.querySelectorAll('video.phone-video').forEach(function (tour) {
-    if (reduce) { tour.removeAttribute('autoplay'); tour.pause(); return; }
+    var still = tour.getAttribute('data-still');
+    if (reduce) { tour.removeAttribute('autoplay'); tour.pause(); if (still) { tour.poster = still; tour.load(); } return; }
     if (!('IntersectionObserver' in window)) return;
     new IntersectionObserver(function (es) {
-      if (es[0].isIntersecting) { var pr = tour.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      if (es[0].isIntersecting) {
+        var pr = tour.play();
+        if (pr && pr.catch) pr.catch(function (e) { if (still && e && e.name === 'NotAllowedError' && !tour.played.length) tour.poster = still; });
+      }
       else tour.pause();
     }, { threshold: tour.closest('.phone-hero') ? .15 : .5 }).observe(tour);
   });
