@@ -420,9 +420,12 @@
   });
 
   /* ---------- Sign-up pop-up: "Join the waitlist" and "Get the guide" are links to the sign-up form
-     (data-signup holds the pop-up's title). Here they open that form in a small dialog instead of a new tab;
-     the form only loads the first time it is asked for. ---------- */
+     (data-signup holds the pop-up's title). Here they open that form in a small dialog instead of a new tab.
+     The form is HubSpot's embed, loaded the first time the pop-up is asked for: it sizes itself and tells
+     the page when a sign-up has gone through, which is when the title comes off (the form shows its own
+     thank-you). If HubSpot's script cannot load, the link's own page is shown in a frame instead. ---------- */
   var signup = null;
+  var HS = { portal: '247549732', form: 'd872ea3b-fc35-4aef-b81e-227fb32fee56', region: 'na2' };
   document.querySelectorAll('a[data-signup]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       if (!window.HTMLDialogElement || e.metaKey || e.ctrlKey || e.shiftKey) return;   // no dialog support, or a new tab was asked for: follow the link
@@ -431,13 +434,22 @@
         signup = document.createElement('dialog');
         signup.className = 'signup';
         signup.setAttribute('aria-labelledby', 'signup-title');
-        signup.innerHTML = '<div class="signup-head"><h2 class="h3" id="signup-title"></h2><button class="story-close" type="button" data-close aria-label="Close">×</button></div><div class="signup-body"><iframe title="Sign-up form"></iframe></div>';
+        signup.innerHTML = '<div class="signup-head"><h2 class="h3" id="signup-title"></h2><button class="story-close" type="button" data-close aria-label="Close">×</button></div>' +
+          '<div class="signup-body"><div class="hs-form-frame" data-region="' + HS.region + '" data-form-id="' + HS.form + '" data-portal-id="' + HS.portal + '"></div></div>';
         document.body.appendChild(signup);
         signup.addEventListener('click', function (ev) { if (ev.target === signup || ev.target.closest('[data-close]')) signup.close(); });
+        window.addEventListener('hs-form-event:on-ready', function () { signup.classList.add('is-ready'); });
+        window.addEventListener('hs-form-event:on-submission:success', function () { signup.classList.add('is-done'); signup.setAttribute('aria-label', 'Sign-up complete'); signup.removeAttribute('aria-labelledby'); });
+        var js = document.createElement('script');
+        js.src = 'https://js-' + HS.region + '.hsforms.net/forms/embed/' + HS.portal + '.js';
+        js.onerror = function () {
+          var frame = document.createElement('iframe');
+          frame.title = 'Sign-up form'; frame.src = a.href;
+          signup.querySelector('.signup-body').replaceChildren(frame);
+        };
+        document.head.appendChild(js);
       }
       signup.querySelector('h2').textContent = a.getAttribute('data-signup');
-      var frame = signup.querySelector('iframe');
-      if (frame.getAttribute('src') !== a.href) frame.src = a.href;
       signup.showModal();
     });
   });

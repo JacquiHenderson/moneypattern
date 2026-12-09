@@ -237,9 +237,21 @@ p.cta-eyebrow+.btn,p.cta-eyebrow+.btn-row{margin-top:0}
 .plan-main{background:linear-gradient(160deg,var(--plum),var(--plum-deep));border-color:transparent}
 .plan-tag{font:400 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--blue);margin-bottom:24px}
 .plan-name{font-size:18px;font-weight:500}
-.plan-price{margin:10px 0 18px;color:var(--muted)}
-.plan-price span{font:300 clamp(48px,5vw,72px)/1 var(--display);letter-spacing:-.03em;color:var(--text)}
-.plan-price em{font-style:normal;display:block;margin-top:6px;font-size:14px}
+/* the two ways to pay: one row each, what it is on the left and the per-month price on the right */
+.plan-options{list-style:none;margin:22px 0 0;padding:0;width:100%;border-top:1px solid var(--line)}
+.plan-options li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.plan-options li>div{min-width:0}
+.plan-opt-name{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;font-size:17px;font-weight:500;line-height:1.3}
+.plan-save{font:400 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--blue);border:1px solid currentColor;border-radius:999px;padding:5px 9px;white-space:nowrap}
+.plan-opt-note{font-size:14px;color:var(--muted);margin-top:3px}
+.plan-opt-price{flex:none;color:var(--muted);font-size:15px;white-space:nowrap}
+.plan-opt-price span{font:300 clamp(32px,3.2vw,44px)/1 var(--display);letter-spacing:-.03em;color:var(--text);margin-right:3px}
+.plan-options+.body{margin-top:18px}
+/* a list straight after the prices shares their last hairline */
+.plan .plan-options+.checks{margin-top:0;border-top:0}
+.plan .body+.checks{margin-top:18px}
+.plan .plan-options~.checks{max-width:none}
+@media (max-width:1100px){.plan-opt-price span{font-size:28px}.plan-opt-price{font-size:14px}}
 .plan .btn{margin-top:32px}
 
 /* 10. FAQ */
@@ -554,16 +566,25 @@ p.cta-eyebrow+.btn,p.cta-eyebrow+.btn-row{margin-top:0}
 .story-close{position:sticky;top:14px;align-self:flex-end;margin:-14px -14px -44px 0;z-index:1;width:40px;height:40px;border-radius:50%;border:0;background:rgba(70,26,48,.09);color:var(--text);font:400 24px/1 var(--sans);cursor:pointer}
 .story-close:hover{background:rgba(70,26,48,.16)}
 
-/* Sign-up pop-up: the waitlist / guide form in a small dialog. The form stacks its fields below about 430px
-   and is then 418px tall, so the dialog stays narrower than that and the frame is just over that height. */
+/* Sign-up pop-up: the waitlist / guide form in a small dialog. The form stacks its fields below about 430px,
+   so the dialog stays narrower than that. HubSpot's embed sets the frame's height itself; 420px is held for it
+   while it loads (and is the height of the plain frame used if the embed cannot load). Once a sign-up has gone
+   through (.is-done) the title is hidden, so the form's own thank-you is the only heading. */
 .signup{border:0;padding:0;width:min(420px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border-radius:24px;background:#fff;color:#221A1F;overflow:auto;overscroll-behavior:contain}
 .signup::backdrop{background:rgba(23,12,18,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .signup-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 20px 0 40px}
 .signup-head .h3{margin:0}
 .signup .story-close{position:static;margin:0;flex:none}
-.signup-body{position:relative;height:420px}
+.signup.is-done .signup-head{justify-content:flex-end;position:relative;z-index:1;margin-bottom:-40px}
+.signup.is-done .signup-head .h3{display:none}
+.signup-body{position:relative;min-height:420px}
 .signup-body::before{content:"Loading the form…";position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:rgba(34,26,31,.55)}
-.signup-body iframe{position:relative;display:block;width:100%;height:100%;border:0}
+.signup.is-ready .signup-body{min-height:0}
+.signup.is-ready .signup-body::before{content:none}
+.signup-body .hs-form-frame{position:relative}
+.signup-body iframe{position:relative;display:block;width:100%;border:0}
+.signup-body>iframe{height:420px}
+
 html:has(dialog[open]){overflow:hidden}
 
 @media (max-width:900px){
