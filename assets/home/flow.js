@@ -419,9 +419,28 @@
     });
   });
 
-  /* ---------- Guide form: not connected to an email service yet ---------- */
-  var form = document.getElementById('guide-form');
-  if (form) form.addEventListener('submit', function (e) { e.preventDefault(); });
+  /* ---------- Sign-up pop-up: "Join the waitlist" and "Get the guide" are links to the sign-up form
+     (data-signup holds the pop-up's title). Here they open that form in a small dialog instead of a new tab;
+     the form only loads the first time it is asked for. ---------- */
+  var signup = null;
+  document.querySelectorAll('a[data-signup]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (!window.HTMLDialogElement || e.metaKey || e.ctrlKey || e.shiftKey) return;   // no dialog support, or a new tab was asked for: follow the link
+      e.preventDefault();
+      if (!signup) {
+        signup = document.createElement('dialog');
+        signup.className = 'signup';
+        signup.setAttribute('aria-labelledby', 'signup-title');
+        signup.innerHTML = '<div class="signup-head"><h2 class="h3" id="signup-title"></h2><button class="story-close" type="button" data-close aria-label="Close">×</button></div><div class="signup-body"><iframe title="Sign-up form"></iframe></div>';
+        document.body.appendChild(signup);
+        signup.addEventListener('click', function (ev) { if (ev.target === signup || ev.target.closest('[data-close]')) signup.close(); });
+      }
+      signup.querySelector('h2').textContent = a.getAttribute('data-signup');
+      var frame = signup.querySelector('iframe');
+      if (frame.getAttribute('src') !== a.href) frame.src = a.href;
+      signup.showModal();
+    });
+  });
 
   /* ---------- Mobile sticky CTA: hidden while the hero CTA, closing or footer is visible ---------- */
   var sticky = document.getElementById('sticky-cta');
