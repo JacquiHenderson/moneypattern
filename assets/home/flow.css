@@ -63,6 +63,11 @@ p{margin:0}
 .btn-ghost:hover{background:var(--soft-2)}
 .btn-sm{height:40px;padding:0 16px;font-size:14px}
 .btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+/* A line above a main button. It takes over the space the button (or its row) would have left above itself */
+.cta-eyebrow{font:400 12px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:40px 0 14px;max-width:36em;text-wrap:balance}
+p.cta-eyebrow+.btn,p.cta-eyebrow+.btn-row{margin-top:0}
+.plan .cta-eyebrow{margin-top:32px}
+.closing .cta-eyebrow{margin-top:0;margin-inline:auto}
 .link{display:inline-flex;gap:8px;margin-top:28px;font-weight:500;color:var(--text);border-bottom:1px solid var(--line);padding-bottom:4px;transition:border-color .2s}
 .link:hover{border-color:var(--text)}
 
@@ -454,6 +459,7 @@ p{margin:0}
 .manifesto .pull,.founder-pull,.rules-title{font-family:var(--display);font-weight:300;letter-spacing:-.025em;line-height:1.1;color:var(--text)}
 .manifesto .pull{font-size:clamp(30px,3vw,44px);margin-block:12px}
 .manifesto .btn-row{margin-top:8px}
+.manifesto .cta-eyebrow{font-size:12px;line-height:1.5;margin:8px 0 -10px}
 .about-band{padding-block:clamp(72px,10vw,136px)}
 .prose{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
 .prose>p:not(.label){font-size:18px;line-height:1.55;color:var(--muted);max-width:38em}
