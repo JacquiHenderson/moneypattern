@@ -1,0 +1,62 @@
+/* How it works page only (from the "Website How it works: desktop 1440" design). It sits on top of
+   rings-home.css, which carries the type, header, buttons, phone, membership, closing band and footer. */
+
+.nav a[aria-current="page"]{font-weight:500}
+
+/* ---------- Hero: the four steps, listed ---------- */
+.how-hero{padding:clamp(48px,6.1vw,88px) var(--gutter) clamp(48px,5.8vw,84px);background:var(--cream)}
+.how-hero .sec-in,.stp .sec-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6.67vw,96px);align-items:center}
+.how-hero .sec-in{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.how-copy{display:flex;flex-direction:column;align-items:flex-start}
+.how-hero h1{margin-top:20px;font:500 clamp(40px,5vw,72px)/1.04 var(--sans);letter-spacing:-.03em}
+.how-hero .lede{max-width:620px;margin-top:22px;font-size:clamp(18px,1.39vw,20px)}
+.how-hero .btn{margin-top:26px}
+.hsteps{border-bottom:1px solid var(--rule)}
+.hsteps a{display:flex;align-items:baseline;gap:28px;padding:25px 0;border-top:1px solid var(--rule)}
+.hsteps .key{flex:none;width:22px;font:400 11px/1.4 var(--mono);letter-spacing:.1em;color:var(--quiet)}
+.hsteps b{font-size:20px;line-height:26px;letter-spacing:-.01em}
+
+/* ---------- The steps: copy and an app screen, changing sides ---------- */
+.stp{padding:clamp(56px,6.67vw,96px) var(--gutter);scroll-margin-top:72px}
+.stp-alt{background:var(--cream)}
+.stp-alt .stp-visual{order:-1}
+.stp-n{display:block;margin-bottom:16px;font:500 clamp(52px,5vw,72px)/1 var(--sans);letter-spacing:-.03em}
+.stp h2{font:500 clamp(32px,3.06vw,44px)/1.1 var(--sans);letter-spacing:-.02em}
+.stp-body{margin-top:18px;font-size:19px;line-height:1.5}
+.marks{margin-top:26px}
+.marks li{display:flex;gap:14px;padding:10px 0;border-top:1px solid var(--rule);font-size:16px;line-height:1.4}
+.marks li::before{content:"";flex:none;width:12px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1.6 6.6 4.5 9.4 10.4 2.4' fill='none' stroke='%23461A30' stroke-width='1.8'/%3E%3C/svg%3E") center/12px no-repeat}
+.stp .fine{margin-top:18px;color:var(--quiet)}
+
+.stp-visual{display:grid;place-items:center}
+.stp .phone{--pw:294px}
+.stp .phone-screen{aspect-ratio:588/1272;transform:translateZ(0)}
+.phone-video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+/* The question card is cut from the app's own screen, so it keeps the app's rounded corners */
+.quiz-card{width:min(400px,100%);height:auto;border-radius:8.2%/7.8%;box-shadow:0 44px 80px -30px rgba(40,10,24,.5),0 26px 52px -22px rgba(0,0,0,.3)}
+
+/* ---------- Membership: the homepage's block, with a way through to the plans ---------- */
+.member .head .link{align-self:flex-start;margin-top:6px}
+
+/* ---------- Three assurances ---------- */
+.assure{padding:clamp(48px,5vw,72px) var(--gutter)}
+.assure .sec-in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.assure li{padding-top:22px;border-top:1px solid rgba(244,241,234,.26)}
+.assure h3{font:500 18px/1.4 var(--sans)}
+.assure p{max-width:340px;margin-top:8px;font-size:15px;line-height:1.6}
+
+/* ---------- Narrower screens ---------- */
+@media (max-width:900px){
+  .how-hero .sec-in,.stp .sec-in{grid-template-columns:1fr;gap:48px}
+  .stp-alt .stp-visual{order:0}
+  .stp .phone{--pw:min(270px,72vw)}
+  .quiz-card{width:min(360px,100%)}
+  .assure .sec-in{grid-template-columns:1fr;gap:28px}
+  .assure p{max-width:none}
+}
+@media (max-width:600px){
+  .how-hero .btn{width:100%}
+  .hsteps a{gap:16px;padding:18px 0}
+  .hsteps b{font-size:18px}
+  .stp-body{font-size:17px}
+}
