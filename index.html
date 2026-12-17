@@ -14,13 +14,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/home/rings-home.css?v=3">
+<link rel="stylesheet" href="/assets/home/rings-home.css?v=4">
 <link rel="stylesheet" href="/assets/home/rings-enter.css?v=10">
 <!-- the opening sequence moves only where motion is welcome; otherwise its two banners stay as stills -->
 <script>if(window.matchMedia&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window&&'MutationObserver' in window)document.documentElement.classList.add('enter-on')</script>
 <!-- flow.js is shared with the other pages: it runs the menu and the waitlist pop-up -->
 <script src="/assets/home/flow.js?v=14" defer></script>
-<script src="/assets/home/rings-home.js?v=2" defer></script>
+<script src="/assets/home/rings-home.js?v=3" defer></script>
 <script src="/assets/home/rings-enter.js?v=7" defer></script>
 </head>
 <body>
@@ -102,7 +102,7 @@
     </div>
   </section>
 
-  <!-- 3. HOW IT WORKS: the phone moves through Rai's week while it is on screen -->
+  <!-- 3. HOW IT WORKS: the phone plays a recorded chat with Rai (flow.js runs it while it is on screen); the list and Rai's notification move through the week (rings-home.js) -->
   <section class="sec plum">
     <div class="sec-in week" data-week>
       <div class="week-copy">
@@ -124,39 +124,15 @@
         </div>
       </div>
 
-      <div class="week-phone" role="img" aria-label="Rai, your money coach, messaging through the week. Monday 9:41: Payday’s in. Move $450 to your safety net before the weekend? Friday 7:30pm: Leave the next nonessential purchase until tomorrow. Sunday 10:00: Three moves this week. Your safety net is up $1,800.">
+      <div class="week-phone is-film" role="img" aria-label="A phone showing a chat with Rai, your money coach: asked “Why do I spend money when I’m feeling stressed?”, Rai suggests one habit, waiting ten minutes before an unplanned purchase, and it is set. Over it, Rai’s messages through the week. Monday 9:41: Payday’s in. Move $450 to your safety net before the weekend? Friday 7:30pm: Leave the next nonessential purchase until tomorrow. Sunday 10:00: Three moves this week. Your safety net is up $1,800.">
         <div class="phone" aria-hidden="true">
           <div class="phone-screen">
-            <div class="chat">
-              <div class="chat-head">
-                <img class="mark" src="/assets/brand/rings-s-plum-tile.svg" alt="" width="38" height="38">
-                <p><b>Rai</b><span>Your money coach</span></p>
-              </div>
-              <div class="chat-body">
-                <div class="chat-set is-on">
-                  <p class="chat-time">Monday 9:41</p>
-                  <p class="bub bub-rai">Payday’s in. Move $450 to your safety net before the weekend?</p>
-                  <div class="chips"><span class="chip chip-on">Move $450</span><span class="chip">Not now</span></div>
-                  <p class="bub bub-me">Done ✓</p>
-                </div>
-                <div class="chat-set">
-                  <p class="chat-time">Friday 7:30pm</p>
-                  <p class="bub bub-rai">$340 in 48 hours after payday. If spending is how you switch off after a busy week, that makes sense.</p>
-                  <p class="bub bub-rai">Leave the next nonessential purchase until tomorrow. See how you feel about it then.</p>
-                  <p class="bub bub-me">ok fair 😅</p>
-                </div>
-                <div class="chat-set">
-                  <p class="chat-time">Sunday 10:00</p>
-                  <p class="bub bub-rai">Three moves this week. Your safety net is up $1,800.</p>
-                  <p class="chat-card"><b>3</b><span>moves this week</span></p>
-                  <p class="bub bub-rai">One next move for this week?</p>
-                </div>
-              </div>
-              <p class="chat-input">Message Rai</p>
-            </div>
+            <video class="phone-video" muted loop playsinline preload="metadata" poster="/assets/home/rai-dark.jpg?v=1" width="588" height="1272">
+              <source src="/assets/home/rai-dark.mp4?v=1" type="video/mp4">
+            </video>
           </div>
         </div>
-        <!-- Rai's notification, over the phone -->
+        <!-- Rai's notification, over the foot of the phone -->
         <div class="notif" aria-hidden="true">
           <img class="mark" src="/assets/brand/rings-s-plum-tile.svg" alt="" width="36" height="36">
           <div class="notif-in">

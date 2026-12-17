@@ -16,6 +16,8 @@
      and rose. Spokes are numbered clockwise from the top, 2.4 degrees apart. */
   var N = 150, C = 500, R0 = 171, R1 = 396, SW = 2.34;
   var INK = { p: ['#461A30', '.34'], b: ['#5E8EBE', '1'], r: ['#B96069', '1'] };
+  // The same mark for a plum ground (the brand's "plum tile" colours): data-rings-on="plum"
+  var INK_PLUM = { p: ['#9D868D', '1'], b: ['#A5D1F0', '1'], r: ['#D6A19F', '1'] };
 
   // A part is [colour, first spoke, last spoke, mask] (the mask repeats along the run; 1 = coloured)
   // or [colour, [spokes]]. Runs may pass the top of the ring (below 0 or above 149).
@@ -52,6 +54,11 @@
     // Pragmatic Realist: balanced. Two even blocks of blue and, straight across the ring, two of rose
     p7: arrange([['b', 9, 18], ['b', 25, 34], ['r', 84, 93], ['r', 100, 109]])
   };
+  // The brandmark as it is drawn for a plum ground: the same blue, and a lighter rose cluster
+  var P2_PLUM = arrange([
+    ['b', [8, 9, 10, 11, 12, 14, 15, 19, 21, 23, 24, 25, 26, 28, 31, 33, 34, 35, 37, 38, 40, 41, 56, 78, 106, 130, 134]],
+    ['r', [6, 7, 70, 82, 84, 85, 86, 88, 89, 94, 95, 96, 99, 100, 101, 102, 115, 124, 125, 129]]
+  ]);
 
   var SIN = [], COS = [];
   for (var k = 0; k < N; k++) { SIN.push(Math.sin(k / N * Math.PI * 2)); COS.push(-Math.cos(k / N * Math.PI * 2)); }
@@ -59,7 +66,9 @@
   function Rings(svg) {
     var g = document.createElementNS(NS, 'g');
     g.setAttribute('fill', 'none'); g.setAttribute('stroke-width', SW); g.setAttribute('stroke-linecap', 'butt');
-    this.lines = []; this.len = []; this.col = (MIX[svg.getAttribute('data-rings')] || MIX.p2).slice();
+    var key = svg.getAttribute('data-rings'), plum = svg.getAttribute('data-rings-on') === 'plum';
+    this.inks = plum ? INK_PLUM : INK;
+    this.lines = []; this.len = []; this.col = (plum && (key === 'p2' || !MIX[key]) ? P2_PLUM : MIX[key] || MIX.p2).slice();
     for (var i = 0; i < N; i++) {
       var l = document.createElementNS(NS, 'line');
       l.setAttribute('x1', (C + SIN[i] * R0).toFixed(2)); l.setAttribute('y1', (C + COS[i] * R0).toFixed(2));
@@ -72,8 +81,8 @@
   }
   Rings.prototype.ink = function (i, c) {
     this.col[i] = c;
-    this.lines[i].setAttribute('stroke', INK[c][0]);
-    this.lines[i].setAttribute('stroke-opacity', INK[c][1]);
+    this.lines[i].setAttribute('stroke', this.inks[c][0]);
+    this.lines[i].setAttribute('stroke-opacity', this.inks[c][1]);
   };
   Rings.prototype.draw = function () {
     for (var i = 0; i < N; i++) {
@@ -179,10 +188,11 @@
     });
   });
 
-  /* ---------- A week with Rai: the phone moves through the three moments by itself while on screen ---------- */
+  /* ---------- A week with Rai: the list and Rai's notification move through the three moments while the phone is
+     on screen (and so does the drawn chat, in a page a browser kept from when the phone held one) ---------- */
   document.querySelectorAll('[data-week]').forEach(function (root) {
     var sets = root.querySelectorAll('.chat-set'), rows = root.querySelectorAll('[data-moment]'), notes = root.querySelectorAll('.notes p');
-    var at = 0, timer = null;
+    var at = 0, timer = null, count = Math.max(sets.length, rows.length, notes.length);
     function show(i) {
       at = i;
       [sets, rows, notes].forEach(function (list) {
@@ -191,7 +201,7 @@
     }
     function run(on) {
       clearInterval(timer); timer = null;
-      if (on && !reduce) timer = setInterval(function () { show((at + 1) % sets.length); }, 4800);
+      if (on && !reduce && count) timer = setInterval(function () { show((at + 1) % count); }, 4800);
     }
     show(0);
     onScreen(root.querySelector('.phone'), .4, run);

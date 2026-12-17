@@ -117,6 +117,13 @@ b{font-weight:500}
 .week-phone{position:relative;justify-self:center;width:300px}
 .week-phone .phone{--pw:300px;box-shadow:0 40px 80px rgba(10,4,8,.45),0 0 0 1px rgba(244,241,234,.12)}
 .week-phone .phone-screen{aspect-ratio:280/624}
+/* The phone now plays a recorded chat from the app ("is-film"), and Rai's notification sits over the app's tab bar,
+   clear of the chat. The drawn chat below is how this screen was built before, and stays styled for a page a
+   browser kept from then. */
+.week-phone.is-film{margin-bottom:30px}
+.week-phone.is-film .phone-screen{aspect-ratio:588/1272;transform:translateZ(0)}
+.week-phone.is-film .notif{bottom:-30px;background:#2E1A25}
+.week-phone .phone-video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
 .chat{position:absolute;inset:0;display:flex;flex-direction:column;padding:62px 14px 14px;background:radial-gradient(120% 55% at 50% 26%,#3B1D2D 0%,#2A1822 62%,#22131C 100%);color:var(--light)}
 .chat::before{content:"";position:absolute;top:9px;left:50%;width:88px;height:26px;margin-left:-44px;border-radius:14px;background:#0F090C}
 .chat-head{display:flex;align-items:center;gap:12px;padding:0 4px 18px;border-bottom:1px solid rgba(244,241,234,.14)}

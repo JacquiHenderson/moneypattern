@@ -17,10 +17,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Inter+Tight:wght@300;400&family=Libre+Baskerville&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <!-- rings-home.css is shared with the homepage (type, header, buttons, footer); rings-about.css is this page's own -->
 <link rel="stylesheet" href="/assets/home/rings-home.css?v=3">
-<link rel="stylesheet" href="/assets/home/rings-about.css?v=1">
-<!-- flow.js runs the menu, the waitlist pop-up, Jacqui's letter and the mobile bar; rings-home.js draws the closing ring -->
+<link rel="stylesheet" href="/assets/home/rings-about.css?v=2">
+<!-- flow.js runs the menu, the waitlist pop-up, Jacqui's letter and the mobile bar; rings-home.js draws the brandmark, in the Yap section and in the closing banner -->
 <script src="/assets/home/flow.js?v=14" defer></script>
-<script src="/assets/home/rings-home.js?v=2" defer></script>
+<script src="/assets/home/rings-home.js?v=3" defer></script>
 </head>
 <body>
 
@@ -160,7 +160,7 @@
   </section>
 
   <!-- 5. THE STONE MONEY OF YAP, and why the coach is called Rai -->
-  <section class="sec plum yap">
+  <section class="sec plum yap is-ring">
     <div class="sec-in yap-in">
       <div class="yap-copy">
         <p class="eyebrow">The stone money of Yap</p>
@@ -173,8 +173,9 @@
           <p>A name inspired by the stone money of Yap, with a second association in the Japanese character <span lang="ja">頼</span>, connected with trust and reliance. We named our AI coach Rai because trust is fundamental to how we think about money and how we want you to experience MoneyPattern.</p>
         </div>
       </div>
-      <div class="stone" aria-hidden="true"></div>
     </div>
+    <!-- the brandmark in its plum-ground colours, large, running off the edge (rings-home.js) -->
+    <div class="yap-ring" aria-hidden="true"><svg data-rings="p2" data-rings-on="plum" viewBox="0 0 1000 1000"></svg></div>
   </section>
 
   <!-- 6. WHY NOW, and the five rules -->
@@ -249,16 +250,14 @@
     </div>
   </section>
 
-  <!-- 9. CLOSING: plum, with the brandmark on its cream tile; it draws in and moves through the seven patterns (rings-home.js) -->
-  <section class="about-close plum" id="closing">
-    <div class="about-close-in">
-      <div class="about-close-copy">
-        <h2>You’ve heard our story. Now&nbsp;find&nbsp;yours.</h2>
-        <p>Your pattern, your strengths and your first move, in about five minutes.</p>
-        <a class="btn btn-blue" href="https://43dulg.share-na2.hsforms.com/22HLqO_w1Su-4HiJ_sy_uVg" target="_blank" rel="noopener" data-signup="Join the waitlist">Discover your MoneyPattern <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="about-close-ring"><svg data-rings="p2" data-rings-cycle viewBox="0 0 1000 1000" aria-hidden="true"></svg></div>
+  <!-- 9. CLOSING: the homepage's banner. The brandmark, large, running off the edge; it draws in and moves through the seven patterns (rings-home.js) -->
+  <section class="closing" id="closing">
+    <div class="closing-copy">
+      <p class="eyebrow">Your pattern</p>
+      <h2>Every money decision follows a&nbsp;pattern.</h2>
+      <a class="btn btn-plum" href="https://43dulg.share-na2.hsforms.com/22HLqO_w1Su-4HiJ_sy_uVg" target="_blank" rel="noopener" data-signup="Join the waitlist">Discover your MoneyPattern <span aria-hidden="true">→</span></a>
     </div>
+    <div class="closing-ring"><svg data-rings="p2" data-rings-cycle viewBox="0 0 1000 1000" aria-hidden="true"></svg></div>
   </section>
 
 </main>

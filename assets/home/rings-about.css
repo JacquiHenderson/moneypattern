@@ -60,7 +60,14 @@
 .yap .title,.why-rai h3{color:var(--light)}
 .why-rai{display:flex;flex-direction:column;gap:14px;margin-top:8px;padding-top:24px;border-top:1px solid rgba(244,241,234,.3)}
 .why-rai h3{font:500 clamp(24px,2.08vw,30px)/1.2 var(--sans);letter-spacing:-.01em}
-/* a rai stone: a limestone disk with a hole through its middle */
+/* The brandmark in its colours for a plum ground, large and running off the right-hand edge ("is-ring" on the
+   section; rings-home.js draws it). The copy keeps its column. */
+.yap.is-ring{--rw:min(980px,68vw);position:relative}
+.yap.is-ring .yap-in{position:relative;z-index:1}
+.yap-ring{position:absolute;top:50%;right:calc(max(var(--gutter),(100vw - var(--max)) / 2) - var(--rw) * .4);width:var(--rw);aspect-ratio:1;transform:translateY(-50%)}
+.yap-ring svg{display:block;width:100%;height:100%}
+/* The stone below is what stood here before (a limestone disk with a hole through its middle); it stays styled
+   for a page a browser kept from then. */
 .stone{justify-self:center;width:min(360px,100%);aspect-ratio:1;border-radius:50%;
   background:radial-gradient(circle closest-side,var(--plum) calc(26% - .6px),rgba(70,26,48,0) 26%),radial-gradient(circle at 35% 30%,#EFE8DC,#A69786);
   box-shadow:inset 0 -18px 40px rgba(34,26,31,.18)}
@@ -80,7 +87,9 @@
 .about-split img{width:100%;height:clamp(380px,44.45vw,760px);object-fit:cover;object-position:35% 40%}
 .about-split p{align-self:center;padding:40px max(var(--gutter),(100vw - var(--max)) / 2) 40px var(--gutter);font:500 clamp(30px,3.34vw,48px)/1.06 var(--sans);letter-spacing:-.02em;text-wrap:balance}
 
-/* ---------- 9. Closing band: plum, with the brandmark on its cream tile ---------- */
+/* ---------- 9. Closing band ----------
+   The page now closes with the homepage's banner (".closing", in rings-home.css). The plum band below, with the
+   brandmark on its cream tile, is what stood here before, and stays styled for a page a browser kept from then. */
 .about-close{padding:var(--pad) var(--gutter);border-bottom:1px solid rgba(244,241,234,.18)}
 .about-close-in{display:grid;grid-template-columns:1.3fr .7fr;gap:clamp(40px,5.56vw,80px);align-items:center;max-width:var(--max);margin-inline:auto}
 .about-close-copy{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
@@ -124,6 +133,9 @@ html:has(dialog[open]){overflow:hidden}
   .people{grid-template-columns:1fr}
   .duo,.whynow-head{gap:24px}
   .yap-in{gap:48px}
+  /* the ring comes under the copy, centred, its lower half running off the foot of the section */
+  .yap.is-ring{--rw:min(620px,130vw);padding-bottom:0}
+  .yap-ring{position:relative;top:auto;right:auto;left:50%;margin:48px 0 calc(var(--rw) * -.5) calc(var(--rw) * -.5);transform:none}
   .stone{width:min(240px,100%)}
   .rules-title{margin-top:20px}
   .rules>div{grid-template-columns:1fr;gap:6px;padding:20px 0}
