@@ -78,6 +78,7 @@
       this.ink(i, this.col[i]);
     }
     svg.appendChild(g);
+    this.g = g;
     this.draw();
   }
   Rings.prototype.ink = function (i, c) {
@@ -127,62 +128,16 @@
     });
   };
 
-  /* The closing band's ring flows round. Two things travel clockwise through it without stopping, while the
-     spokes themselves stay where the brandmark has them:
-     - the colours: the blue and the rose drift slowly round the ring, passing from spoke to spoke by degrees;
-     - a swell: the spokes draw in a little and reach out again as it passes, with two lighter ones following a
-       third of a turn apart and fine ripples running through them all. The leading swell carries the next of
-       the seven patterns with it, each spoke changing over at the bottom of that swell.
-     One turn of the leading swell is one pattern. */
-  function tone(ink) {
-    var n = parseInt(ink[0].slice(1), 16);
-    return [n >> 16, n >> 8 & 255, n & 255, +ink[1]];
-  }
-  var TURN = 9000;                    // milliseconds for the leading swell to go once round
-  var DRIFT = 54000;                  // milliseconds for the colours to go once round
-  var SWELLS = [[0, .2, .24], [1 / 3, .15, .12], [2 / 3, .15, .12]];   // [how far behind the leader (turns), half-width (turns), depth]
-  var BLEND = .08;                    // the part of a turn over which a spoke changes to the next pattern
-  Rings.prototype.flow = function (keys, at) {
-    var self = this, tones = {}, shown = [], p = -.08, shift = 0, gain = 0, prev = 0, i;
-    for (i in this.inks) tones[i] = tone(this.inks[i]);
-    for (i = 0; i < N; i++) shown.push('');
-    function pattern(n) { return MIX[keys[(at + Math.max(0, n)) % keys.length]]; }
+  /* The closing band's ring goes round: the whole mark turns clockwise about its centre, slowly and at one even
+     speed, every spoke keeping its length and its colour, so it stays the brandmark's circle the whole way. */
+  var TURN = 48000;                   // milliseconds for one turn
+  Rings.prototype.turn = function () {
+    var self = this, deg = 0, gain = 0, prev = 0;
     function frame(now) {
       var dt = Math.min(now - prev, 50); prev = now;
-      gain = Math.min(1, gain + dt / 1800);                 // the movement comes up gently from the still mark
-      var g = ease(gain);
-      p += dt / TURN;
-      shift += g * dt / DRIFT * N;                          // how many spokes the colours have moved on
-      var whole = Math.floor(shift), part = shift - whole;
-      for (var i = 0; i < N; i++) {
-        var q = i / N, x = p - q, n = Math.round(x), e = x - n, dip = 0;
-        // the swells: a smooth trough either side of each one's middle
-        for (var w = 0; w < SWELLS.length; w++) {
-          var d = e + SWELLS[w][0]; d -= Math.round(d);
-          var v = Math.abs(d) / SWELLS[w][1];
-          if (v < 1) { v = Math.cos(v * Math.PI / 2); dip += SWELLS[w][2] * v * v; }
-        }
-        // the ripples, going the same way round at their own speeds
-        dip += .03 * (.5 + .5 * Math.sin(2 * Math.PI * (5 * q - 8.5 * p)));
-        dip += .02 * (.5 + .5 * Math.sin(2 * Math.PI * (11 * q - 6.5 * p) + 1.3));
-        self.len[i] = 1 - g * dip;
-        /* the colour: this spoke is part-way between the colours of the two spokes the drift has brought to it,
-           in the pattern before the leading swell and, once that has passed, in the next one */
-        var j1 = (((i - whole) % N) + N) % N, j0 = (j1 + N - 1) % N;
-        var A = pattern(n), B = pattern(n + 1), m = n < 0 ? 0 : ease(clamp(e / BLEND + .5));
-        var c = [0, 0, 0, 0], k, t;
-        for (k = 0; k < 4; k++) {
-          t = tones[A[j1]][k] * (1 - part) + tones[A[j0]][k] * part;
-          if (m) t += (tones[B[j1]][k] * (1 - part) + tones[B[j0]][k] * part - t) * m;
-          c[k] = t;
-        }
-        var key = Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + '/' + c[3].toFixed(2);
-        if (key === shown[i]) continue;
-        shown[i] = key;
-        self.lines[i].setAttribute('stroke', 'rgb(' + key.split('/')[0] + ')');
-        self.lines[i].setAttribute('stroke-opacity', c[3].toFixed(2));
-      }
-      self.draw();
+      gain = Math.min(1, gain + dt / 2400);                 // it gets under way gently from the still mark
+      deg = (deg + ease(gain) * dt / TURN * 360) % 360;
+      self.g.setAttribute('transform', 'rotate(' + deg.toFixed(3) + ' ' + C + ' ' + C + ')');
       self.raf = requestAnimationFrame(frame);
     }
     // returns a switch: on while the ring is on screen, off (held where it is) while it is not
@@ -242,18 +197,17 @@
     });
   });
 
-  /* ---------- Closing band: the large ring draws itself in, then flows, round and round, through the seven patterns ---------- */
+  /* ---------- Closing band: the large ring draws itself in, then goes round, slowly and evenly ---------- */
   document.querySelectorAll('svg[data-rings-cycle]').forEach(function (svg) {
-    var ring = rings.get(svg), keys = Object.keys(MIX), at = Math.max(0, keys.indexOf(svg.getAttribute('data-rings')));
-    var wait = null, drawn = false, run;
+    var ring = rings.get(svg), wait = null, drawn = false, run;
     if (reduce || !('IntersectionObserver' in window)) return;      // stays as the still brandmark
     ring.clear();
-    run = ring.flow(keys, at);
+    run = ring.turn();
     onScreen(svg, .15, function (on) {
       clearTimeout(wait);
       if (!on) { if (drawn) run(false); return; }
       if (drawn) { run(true); return; }
-      ring.intro(1800);                                             // the first time: drawn in, then set flowing
+      ring.intro(1800);                                             // the first time: drawn in, then set turning
       wait = setTimeout(function () { drawn = true; run(true); }, 1900);
     });
   });
