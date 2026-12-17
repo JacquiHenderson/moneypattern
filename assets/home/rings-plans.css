@@ -1,0 +1,151 @@
+/* Plans page only (from the "Website Plans: desktop 1440" design). It sits on top of rings-home.css, which
+   carries the type, header, buttons, ticks, questions, closing band and footer. Square corners, as on the rest
+   of the site; only the round ticks are rounded. */
+
+.nav a[aria-current="page"]{font-weight:500}
+main{--soft:rgba(34,26,31,.72)}
+dl,dd{margin:0}
+.btn-line{border:1px solid var(--ink);background:transparent;transition:background-color .2s,color .2s}
+.btn-line:hover{background:var(--ink);color:var(--light);opacity:1}
+
+/* ---------- Hero ---------- */
+.plans-hero{padding:clamp(56px,6.67vw,96px) var(--gutter);background:var(--cream)}
+.plans-hero .sec-in{display:flex;flex-direction:column;align-items:flex-start}
+.plans-hero h1{max-width:1000px;margin-top:20px;font:500 clamp(40px,5vw,72px)/1.06 var(--sans);letter-spacing:-.02em;text-wrap:balance}
+.plans-hero .lede{max-width:760px;margin-top:24px;font-size:clamp(18px,1.46vw,21px);color:var(--soft)}
+.plans-hero .btn{margin-top:32px}
+.plans-hero .fine{margin-top:16px;font-size:14px;color:var(--soft)}
+
+/* ---------- Membership: two plans, and what each includes ---------- */
+.tiers-sec{padding-block:clamp(64px,7.78vw,112px)}
+.tiers-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px 48px;margin-bottom:40px}
+.tiers-head .title{max-width:760px}
+.tiers-head .lede{max-width:640px;color:var(--soft)}
+
+/* Annual or monthly: two radio buttons, drawn as one switch. The page follows the choice with :has(), so the
+   switch is only shown where the browser can do that; elsewhere the plans simply stay on annual billing, with
+   the monthly price beside it. */
+.bill{display:none;min-width:0;margin:0;padding:4px;border:1px solid var(--rule)}
+@supports selector(:has(*)){.bill{display:flex}}
+.bill label{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 18px;font:500 14px/1.2 var(--sans);white-space:nowrap;cursor:pointer}
+.bill input:checked+label{background:var(--plum);color:var(--light)}
+.bill input:focus-visible+label{outline:2px solid var(--ink);outline-offset:3px}
+.bill .tag{background:var(--blue);color:var(--ink)}
+.b-monthly{display:none}
+.tiers-sec:has(#bill-monthly:checked) .b-annual{display:none}
+.tiers-sec:has(#bill-monthly:checked) .b-monthly{display:revert}
+
+.tiers{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px;align-items:start}
+.tiers-main{display:flex;flex-direction:column;gap:14px}
+.tier-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.tier{display:flex;flex-direction:column;gap:14px;padding:28px;background:var(--cream)}
+.tier-pick{box-shadow:inset 0 0 0 2px var(--plum)}
+.tier-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+.tier h3{font:500 24px/1.2 var(--sans);letter-spacing:-.01em}
+.tier-top .tag{background:var(--plum);color:var(--light)}
+.tier-for{font-size:14px;line-height:1.45;color:var(--soft)}
+.price b{display:block;font-size:clamp(34px,2.78vw,40px);line-height:1.1;letter-spacing:-.02em}
+.price small{display:block;margin-top:10px;font-size:15px;line-height:1.4;color:var(--soft)}
+.per{margin-top:-8px;font-size:13px;line-height:1.4;color:var(--soft)}
+.tier .ticks{gap:10px;padding-top:18px;border-top:1px solid var(--rule)}
+.tier .ticks li{gap:10px;font-size:15px;line-height:1.35}
+.tier .ticks li::before{width:22px;height:22px;margin-top:-1px}
+.renew{margin-top:10px;font-size:13px;line-height:1.4}
+.have{padding:12px 14px;background:#fff;font-size:13px;line-height:1.45}
+.tiers-note{font-size:12px;line-height:1.45;color:var(--soft)}
+
+.cmp{padding:10px 28px 12px;background:#fff}
+.cmp table{width:100%;border-collapse:collapse;table-layout:fixed}
+.cmp .c-plan{width:112px}
+.cmp th,.cmp td{height:47px;padding:8px 0;border-top:1px solid var(--rule);font:400 15px/1.15 var(--sans);text-align:center;vertical-align:middle}
+.cmp thead th{height:48px;border-top:0;font:400 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.cmp th:first-child{padding-right:12px;text-align:left}
+.cmp thead th:first-child{color:var(--soft)}
+.cmp td{font-weight:500}
+.cmp .yes,.cmp .no{display:inline-block;width:22px;height:22px;vertical-align:middle}
+.cmp .yes{background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6 9.6 3.6' fill='none' stroke='%23221A1F' stroke-width='1.6' stroke-linecap='square'/%3E%3C/svg%3E") center/12px no-repeat}
+.cmp .no{box-shadow:inset 0 0 0 1px rgba(34,26,31,.3)}
+
+.tiers-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:36px}
+.tiers-cta p{font-size:15px;line-height:1.45;color:var(--soft)}
+.tiers-legal{margin-top:28px;font-size:14px;line-height:1.45;color:var(--soft)}
+
+/* ---------- Profile only, beside an example result ---------- */
+.solo{background:var(--cream)}
+.solo .sec-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,5.56vw,80px);align-items:center}
+.solo-copy{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.solo h2{font:500 clamp(32px,3.06vw,44px)/1.1 var(--sans);letter-spacing:-.02em}
+.solo-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.solo-price b{font-size:clamp(44px,3.89vw,56px);line-height:1;letter-spacing:-.02em}
+.solo-price span{font-size:18px;line-height:1.4;color:var(--soft)}
+.solo-what{max-width:520px;font-size:18px;line-height:1.5}
+.solo-list{width:100%;max-width:520px}
+.solo-list .eyebrow{margin-bottom:12px;color:var(--soft)}
+.solo-list li{display:flex;gap:14px;padding:11px 0;border-top:1px solid var(--rule);font-size:16px;line-height:1.4}
+.solo-list li:last-child{border-bottom:1px solid var(--rule)}
+.solo-list li::before{content:"";flex:none;width:12px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1.6 6.6 4.5 9.4 10.4 2.4' fill='none' stroke='%23461A30' stroke-width='1.8'/%3E%3C/svg%3E") center/12px no-repeat}
+.solo-note{max-width:520px;font-size:16px;line-height:1.5;color:var(--soft)}
+
+.result{justify-self:end;display:flex;flex-direction:column;gap:14px;width:min(380px,100%);padding:30px;background:var(--page);box-shadow:0 24px 60px rgba(70,26,48,.14)}
+.result .tag{align-self:flex-start;background:rgba(34,26,31,.06)}
+.result-ring{width:230px;max-width:100%;aspect-ratio:1;margin:4px auto}
+.result-ring svg{width:100%;height:100%}
+.result .eyebrow{color:var(--soft)}
+.result h3{font:500 34px/1.06 var(--sans);letter-spacing:-.02em}
+.result-say{font-size:17px;line-height:1.5}
+.result dl div{display:flex;flex-direction:column;gap:4px;padding:14px 0;border-top:1px solid var(--rule)}
+.result dl div:last-child{padding-bottom:0}
+.result dt{font:400 10px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.result dd{font:500 16px/1.4 var(--sans)}
+
+/* ---------- What you're paying for ---------- */
+.paying{background:var(--blue)}
+.paying .title{max-width:none}
+.pay-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:44px}
+.pay-grid li{display:flex;flex-direction:column;gap:12px;padding:26px;background:var(--cream)}
+.pay-grid .eyebrow{color:var(--soft)}
+.pay-grid h3{font:500 24px/1.2 var(--sans);letter-spacing:-.01em}
+.pay-grid li>p:last-child{font-size:16px;line-height:1.5;color:var(--soft)}
+.paying .link{margin-top:24px;border-bottom:1px solid var(--ink)}
+
+/* ---------- Understood. Protected. In control. ---------- */
+.promise h2{font:500 clamp(32px,3.61vw,52px)/1.08 var(--sans);letter-spacing:-.02em;text-wrap:balance}
+.promise-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:48px}
+.promise-grid li{padding-top:22px;border-top:1px solid rgba(244,241,234,.26)}
+.promise-grid h3{font:500 18px/1.4 var(--sans)}
+.promise-grid p{margin-top:8px;font-size:15px;line-height:1.6;color:rgba(244,241,234,.78)}
+.promise .link{margin-top:36px;border-bottom:1px solid var(--light)}
+
+/* ---------- Pricing questions ---------- */
+.pfaq .sec-in{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(40px,5.56vw,80px);align-items:start}
+.pfaq-head{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.pfaq h2{font:500 clamp(32px,3.06vw,44px)/1.1 var(--sans);letter-spacing:-.02em;text-wrap:balance}
+.pfaq .link{border-bottom:1px solid var(--ink)}
+.pfaq .qa-list{margin-top:0}
+
+/* ---------- Narrower screens ---------- */
+@media (max-width:1100px){
+  .tiers{grid-template-columns:1fr}
+  .promise-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .solo .sec-in,.pfaq .sec-in{grid-template-columns:1fr;gap:48px}
+  .result{justify-self:center}
+  .pay-grid{grid-template-columns:1fr;margin-top:32px}
+}
+@media (max-width:600px){
+  .plans-hero .btn,.tiers-cta .btn,.solo-copy .btn{width:100%}
+  .tiers-head{margin-bottom:28px}
+  .bill{width:100%}
+  .bill label{flex:1;justify-content:center;padding:0 10px}
+  .tier-pair{grid-template-columns:1fr}
+  .tier{padding:24px 20px}
+  .cmp{padding:6px 18px 8px}
+  .cmp .c-plan{width:78px}
+  .cmp thead th{letter-spacing:.08em}
+  .promise-grid{grid-template-columns:1fr;gap:24px;margin-top:36px}
+  .result{padding:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  .btn-line{transition:none}
+}

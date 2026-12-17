@@ -18,13 +18,8 @@
     },
     {
       "source": "/product-pricing.html",
-      "destination": "/#plans",
+      "destination": "/plans",
       "permanent": true
-    },
-    {
-      "source": "/plans",
-      "destination": "/#plans",
-      "permanent": false
     },
     {
       "source": "/product-action.html",
