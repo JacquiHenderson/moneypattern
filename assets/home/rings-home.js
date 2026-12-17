@@ -165,6 +165,20 @@
     });
   });
 
+  /* ---------- Closing band: the large ring draws itself in, then moves slowly through the seven patterns ---------- */
+  document.querySelectorAll('svg[data-rings-cycle]').forEach(function (svg) {
+    var ring = rings.get(svg), keys = Object.keys(MIX), at = Math.max(0, keys.indexOf(svg.getAttribute('data-rings')));
+    var timer = null, drawn = false;
+    if (reduce || !('IntersectionObserver' in window)) return;      // stays as the still brandmark
+    ring.clear();
+    onScreen(svg, .15, function (on) {
+      clearInterval(timer); timer = null;
+      if (!on) return;
+      if (!drawn) { drawn = true; ring.intro(1800); }
+      timer = setInterval(function () { at = (at + 1) % keys.length; ring.show(keys[at], 1600); }, 4200);
+    });
+  });
+
   /* ---------- A week with Rai: the phone moves through the three moments by itself while on screen ---------- */
   document.querySelectorAll('[data-week]').forEach(function (root) {
     var sets = root.querySelectorAll('.chat-set'), rows = root.querySelectorAll('[data-moment]'), notes = root.querySelectorAll('.notes p');
