@@ -3,78 +3,75 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MoneyPattern — It’s not you. It’s your money pattern.</title>
-<meta name="description" content="Discover the behavior behind your money, then make it stick with Rai, your AI money coach. Find your MoneyPattern in 5 minutes.">
+<title>MoneyPattern — Money isn’t just math. It’s behavior.</title>
+<meta name="description" content="MoneyPattern is an all-in-one financial psychology and coaching app that shows the generational pattern behind how you save, spend and invest.">
 <meta name="theme-color" content="#F3EEE5">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/brand/rai-icon-48.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/brand/rai-icon-512.png">
 <link rel="apple-touch-icon" href="/assets/brand/rai-icon-180.png">
+<link rel="preload" href="/assets/fonts/suisse-intl-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/suisse-intl-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Inter+Tight:wght@300;400&family=Libre+Baskerville:ital@0;1&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/home/flow.css?v=40">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/home/rings-home.css?v=1">
+<!-- flow.js is shared with the other pages: it runs the menu and the waitlist pop-up -->
 <script src="/assets/home/flow.js?v=14" defer></script>
+<script src="/assets/home/rings-home.js?v=1" defer></script>
 </head>
-<body class="page-home">
+<body>
 
 <header class="site-header" id="top">
-  <div class="wrap header-in">
+  <div class="bar">
     <a class="wordmark" href="/" aria-label="MoneyPattern home">MoneyPattern</a>
-    <nav class="nav" aria-label="Main">
-      <a href="/how-it-works">How it works</a>
-      <a href="/plans">Plans</a>
-      <a href="/about">About</a>
-    </nav>
-    <a class="nav-cta" href="https://43dulg.share-na2.hsforms.com/22HLqO_w1Su-4HiJ_sy_uVg" target="_blank" rel="noopener" data-signup="Join the waitlist">Join the waitlist <span aria-hidden="true">›</span></a>
+    <div class="bar-nav">
+      <nav class="nav" aria-label="Main">
+        <a href="/how-it-works">How it works</a>
+        <a href="/plans">Plans</a>
+        <a href="/about">About</a>
+      </nav>
+      <a class="btn btn-blue btn-sm" href="https://43dulg.share-na2.hsforms.com/22HLqO_w1Su-4HiJ_sy_uVg" target="_blank" rel="noopener" data-signup="Join the waitlist">Discover your MoneyPattern <span aria-hidden="true">→</span></a>
+    </div>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span><span></span></button>
   </div>
   <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile" hidden>
     <a href="/how-it-works">How it works</a>
     <a href="/plans">Plans</a>
     <a href="/about">About</a>
+    <a class="btn btn-blue" href="https://43dulg.share-na2.hsforms.com/22HLqO_w1Su-4HiJ_sy_uVg" target="_blank" rel="noopener" data-signup="Join the waitlist">Discover your MoneyPattern <span aria-hidden="true">→</span></a>
   </nav>
 </header>
 
 <main>
 
-  <!-- 1. HERO -->
+  <!-- 1. HERO: the photo and the app change places -->
   <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="label">Your AI money coach, in your pocket</p>
-        <h1 class="display">It’s not you.<br>It’s your <span class="nb">money pattern.</span></h1>
-        <p class="lede">You’ve read the advice. You’ve made the budget. So why does nothing stick? Discover the behavior behind your money, then make it stick with Rai.</p>
-        <p class="cta-eyebrow">Discover your MoneyPattern on NYE 2027 and set your NY’s resolution</p>
-        <div class="btn-row">
-          <a class="btn btn-solid" id="hero-cta" href="https://43dulg.share-na2.hsforms.com/22HLqO_w1Su-4HiJ_sy_uVg" target="_blank" rel="noopener" data-signup="Join the waitlist">Join the waitlist <span aria-hidden="true">›</span></a>
-        </div>
+    <div class="hero-copy">
+      <p class="eyebrow">The money app for how you really behave</p>
+      <h1>Money isn’t just math.<br> It’s behavior.</h1>
+      <p class="lede">MoneyPattern is an all-in-one financial psychology and coaching app that shows the generational pattern behind how you save, spend and invest. Take an assessment to understand yours, then your AI money coach helps you make your next move with confidence, right from your&nbsp;phone.</p>
+      <a class="btn btn-plum" href="https://43dulg.share-na2.hsforms.com/22HLqO_w1Su-4HiJ_sy_uVg" target="_blank" rel="noopener" data-signup="Join the waitlist">Get the app <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hero-visual">
+      <div class="alt alt-app" aria-hidden="true">
+        <div class="phone"><div class="phone-screen"><img src="/assets/home/flow-tour.jpg?v=2" alt="" width="588" height="1272"></div></div>
       </div>
-
-      <div class="hero-visual" aria-hidden="true">
-        <div class="phone phone-hero">
-          <div class="phone-screen">
-            <video class="phone-video" autoplay muted loop playsinline preload="auto" poster="/assets/home/flow-tour-intro.jpg?v=1" data-still="/assets/home/flow-tour.jpg?v=2" width="588" height="1272">
-              <source src="/assets/home/flow-tour.mp4?v=6" type="video/mp4">
-            </video>
-          </div>
-        </div>
+      <div class="alt alt-life">
+        <img src="/assets/home/hero-sun.jpg?v=1" alt="Woman smiling in the sun, eyes half closed" width="970" height="1172" fetchpriority="high">
       </div>
     </div>
   </section>
 
-  <!-- 2. THE LIFE YOU HAVE / THE LIFE YOU WANT: two boxes, from the brand design -->
-  <section class="havewant">
-    <div class="wrap">
-      <div class="hw-head">
-        <h2 class="h2">The life you have. The life you&nbsp;want.</h2>
-        <p class="lede">The distance between them often isn’t about income. It’s your MoneyPattern: the small, automatic decisions you make every day without realizing&nbsp;it.</p>
-      </div>
-      <div class="hw-grid">
-        <div class="hw-card hw-have">
-          <p class="hw-label">Where you are</p>
-          <h3 class="hw-title">The life you have</h3>
-          <p class="hw-sub">Patterns running on autopilot, quietly, every&nbsp;day.</p>
-          <ul class="hw-list" role="list">
+  <!-- 2. THE LIFE YOU HAVE, THE LIFE YOU WANT -->
+  <section class="intro">
+    <div class="sec-in">
+      <p class="pull">“Understanding your MoneyPattern means knowing which behaviors serve you, and which hold you&nbsp;back.”</p>
+      <div class="swap">
+        <div class="card card-have">
+          <p class="eyebrow">Unconscious patterns</p>
+          <h3>The life you have.</h3>
+          <p>Habits and instincts shaping your financial decisions, often without you realizing&nbsp;it.</p>
+          <ul class="checks">
             <li>Savings that don’t seem to grow</li>
             <li>Plans that never quite start</li>
             <li>Investments you second-guess</li>
@@ -82,16 +79,12 @@
             <li>A gap between knowing and doing</li>
           </ul>
         </div>
-        <div class="hw-arrow" aria-hidden="true"><span>→</span></div>
-        <div class="hw-card hw-want">
-          <div class="hw-photos">
-            <img src="/assets/home/want-1.jpg" alt="" width="352" height="409" loading="lazy" style="object-position:30% 40%">
-            <img src="/assets/home/want-3.jpg" alt="" width="1000" height="741" loading="lazy" style="object-position:35% 40%">
-          </div>
-          <p class="hw-label">Where you want to be</p>
-          <h3 class="hw-title">The life you want</h3>
-          <p class="hw-sub">Decisions you make on purpose, with instincts that work for&nbsp;you.</p>
-          <ul class="hw-list" role="list">
+        <div class="swap-arrow" aria-hidden="true">→</div>
+        <div class="card card-want">
+          <p class="eyebrow">Conscious choices</p>
+          <h3>The life you want.</h3>
+          <p>Building on your strengths and making decisions with clarity, confidence and&nbsp;intention.</p>
+          <ul class="checks">
             <li>Clarity on how you think about money</li>
             <li>A future that feels real, not abstract</li>
             <li>Time to enjoy the life you’re building</li>
@@ -100,42 +93,41 @@
           </ul>
         </div>
       </div>
+      <a class="btn btn-plum" href="https://43dulg.share-na2.hsforms.com/22HLqO_w1Su-4HiJ_sy_uVg" target="_blank" rel="noopener" data-signup="Join the waitlist">Find your pattern <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
-  <!-- 3. A WEEK WITH RAI (pinned scroll) -->
-  <section class="scene scene-day" id="day" data-scene="3">
-    <div class="scene-pin">
-      <div class="wrap scene-grid">
-        <div class="scene-copy">
-          <p class="label">A week with Rai</p>
-          <h2 class="h2">Money help that lives on your phone.</h2>
-          <ol class="rows" role="list">
-            <li class="row is-on">
-              <span class="row-k">Mon 9:41</span>
-              <span class="row-v"><b>Payday</b> Rai spots the moment your pattern usually takes over and suggests one small move.</span>
-            </li>
-            <li class="row">
-              <span class="row-k">Fri 7:30pm</span>
-              <span class="row-v"><b>Night out</b> No guilt, no lectures. A nudge that fits how you actually spend.</span>
-            </li>
-            <li class="row">
-              <span class="row-k">Sun 10:00</span>
-              <span class="row-v"><b>Weekly reset</b> Rai adds up the week with you. Small wins, on repeat.</span>
-            </li>
-          </ol>
-          <p class="fine">Rai coaches habits. It doesn’t give financial advice.</p>
+  <!-- 3. HOW IT WORKS: the phone moves through Rai's week while it is on screen -->
+  <section class="sec plum">
+    <div class="sec-in week" data-week>
+      <div class="week-copy">
+        <div class="head">
+          <p class="eyebrow">How it works</p>
+          <h2 class="title">Money help that lives on your&nbsp;phone.</h2>
+          <p class="sub">A typical day in the life with MoneyPattern and Rai, your&nbsp;coach.</p>
         </div>
+        <p class="lede">Complete an online psychological assessment to know your pattern. Then Rai, your AI money coach, shows up in the moments that usually trip you up, one small move at a&nbsp;time.</p>
+        <ul class="moments">
+          <li><span class="key">15 minutes</span><p><b>Know your pattern</b><span class="txt">Take the assessment and see which patterns shape you, your strengths and what tends to get in the&nbsp;way.</span></p></li>
+          <li data-moment><span class="key">Mon 9:41</span><p><b>Payday</b><span class="txt">Rai spots the moment your pattern usually takes over and suggests one small&nbsp;move.</span></p></li>
+          <li data-moment><span class="key">Fri 7:30pm</span><p><b>Night out</b><span class="txt">No guilt, no lectures. A nudge that fits how you actually&nbsp;spend.</span></p></li>
+          <li data-moment><span class="key">Sun 10:00</span><p><b>Weekly reset</b><span class="txt">Rai adds up the week with you. Small wins, on&nbsp;repeat.</span></p></li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-blue" href="https://43dulg.share-na2.hsforms.com/22HLqO_w1Su-4HiJ_sy_uVg" target="_blank" rel="noopener" data-signup="Join the waitlist">Get the app <span aria-hidden="true">→</span></a>
+          <a class="link" href="/how-it-works">See how it works <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
 
-        <div class="scene-visual" aria-hidden="true">
-          <div class="day-glow"></div>
-          <div class="phone phone-chat">
-            <div class="phone-screen chat">
+      <div class="week-phone" role="img" aria-label="Rai, your money coach, messaging through the week. Monday 9:41: Payday’s in. Move $450 to your safety net before the weekend? Friday 7:30pm: Leave the next nonessential purchase until tomorrow. Sunday 10:00: Three moves this week. Your safety net is up $1,800.">
+        <div class="phone" aria-hidden="true">
+          <div class="phone-screen">
+            <div class="chat">
               <div class="chat-head">
-                <img class="rai-icon rai-chat" src="/assets/brand/rai-icon-128.png" alt="" width="36" height="36">
-                <div><b>Rai</b><span>Your money coach</span></div>
+                <img class="mark" src="/assets/brand/rings-s-plum-tile.svg" alt="" width="38" height="38">
+                <p><b>Rai</b><span>Your money coach</span></p>
               </div>
-              <div class="chat-stage">
+              <div class="chat-body">
                 <div class="chat-set is-on">
                   <p class="chat-time">Monday 9:41</p>
                   <p class="bub bub-rai">Payday’s in. Move $450 to your safety net before the weekend?</p>
@@ -151,22 +143,23 @@
                 <div class="chat-set">
                   <p class="chat-time">Sunday 10:00</p>
                   <p class="bub bub-rai">Three moves this week. Your safety net is up $1,800.</p>
-                  <div class="chat-card">
-                    <svg class="dial dial-progress" data-dial="neutral" data-progress="3" viewBox="-150 -150 300 300"></svg>
-                    <p><b>3 moves</b><span>this week</span></p>
-                  </div>
+                  <p class="chat-card"><b>3</b><span>moves this week</span></p>
                   <p class="bub bub-rai">One next move for this week?</p>
                 </div>
               </div>
               <p class="chat-input">Message Rai</p>
             </div>
           </div>
-          <!-- Rai's notification, over the phone -->
-          <div class="notif">
-            <img class="rai-icon rai-mini" src="/assets/brand/rai-icon-128.png" alt="" width="34" height="34">
-            <div>
-              <p class="notif-top"><b>Rai</b><span>now</span></p>
-              <p>Payday’s in. Move $450 to your safety net before the weekend?</p>
+        </div>
+        <!-- Rai's notification, over the phone -->
+        <div class="notif" aria-hidden="true">
+          <img class="mark" src="/assets/brand/rings-s-plum-tile.svg" alt="" width="36" height="36">
+          <div class="notif-in">
+            <p class="notif-top"><b>Rai</b><span>now</span></p>
+            <div class="notes">
+              <p class="is-on">Payday’s in. Move $450 to your safety net before the&nbsp;weekend?</p>
+              <p>Leave the next nonessential purchase until tomorrow. See how you feel about it&nbsp;then.</p>
+              <p>Three moves this week. Your safety net is up&nbsp;$1,800.</p>
             </div>
           </div>
         </div>
@@ -174,210 +167,133 @@
     </div>
   </section>
 
-  <!-- 4. LIFESTYLE PHOTOS -->
-  <section class="life">
-    <div class="wrap life-grid">
-      <div class="life-copy">
-        <p class="label">For the life you actually live</p>
-        <h2 class="h2">Rent, brunch, the trip you keep promising yourself.</h2>
-        <p class="body">MoneyPattern works with your real life, not a spreadsheet version of it. Five minutes to find your pattern. Then Rai helps in the moments that matter: payday, a big purchase, a market drop.</p>
+  <!-- 4. SEVEN PATTERNS: each has its own arrangement of the pattern rings (drawn by rings-home.js) -->
+  <section class="sec patterns" data-patterns>
+    <div class="sec-in">
+      <div class="head">
+        <p class="eyebrow">The seven patterns</p>
+        <h2 class="title">Seven money patterns. What’s your&nbsp;mix?</h2>
       </div>
-      <!-- PHOTO SLOTS: replace with lifestyle photography (young people using their phones) -->
-      <figure class="photo photo-a" data-photo-slot="lifestyle-1"><img src="/assets/home/portrait-1.jpg" alt="" loading="lazy"></figure>
-      <figure class="photo photo-b" data-photo-slot="lifestyle-2"><img src="/assets/home/portrait-2.jpg?v=2" alt="" loading="lazy"></figure>
-    </div>
-  </section>
+      <ol class="plist" aria-label="The seven money patterns">
+        <li><button class="prow" type="button" data-pattern="p1" aria-current="true"><span class="key">P1</span><span class="what"><b>Security Seeker</b><span>You know the value of feeling secure.</span></span></button></li>
+        <li><button class="prow" type="button" data-pattern="p2" aria-current="false"><span class="key">P2</span><span class="what"><b>Confident Builder</b><span>You see what your money could become.</span></span></button></li>
+        <li><button class="prow" type="button" data-pattern="p3" aria-current="false"><span class="key">P3</span><span class="what"><b>Quiet Worrier</b><span>You care deeply about getting it right.</span></span></button></li>
+        <li><button class="prow" type="button" data-pattern="p4" aria-current="false"><span class="key">P4</span><span class="what"><b>Avid Optimist</b><span>You see possibility where others see risk.</span></span></button></li>
+        <li><button class="prow" type="button" data-pattern="p5" aria-current="false"><span class="key">P5</span><span class="what"><b>Informed Analyst</b><span>You like to know before you leap.</span></span></button></li>
+        <li><button class="prow" type="button" data-pattern="p6" aria-current="false"><span class="key">P6</span><span class="what"><b>Present Explorer</b><span>You know how to make the most of now.</span></span></button></li>
+        <li><button class="prow" type="button" data-pattern="p7" aria-current="false"><span class="key">P7</span><span class="what"><b>Pragmatic Realist</b><span>You bring a practical perspective to money.</span></span></button></li>
+      </ol>
+      <a class="link" href="https://43dulg.share-na2.hsforms.com/22HLqO_w1Su-4HiJ_sy_uVg" target="_blank" rel="noopener" data-signup="Join the waitlist">Find your mix <span aria-hidden="true">→</span></a>
 
-  <!-- 5. SEVEN PATTERNS (dark band; runs through the seven by itself, the dial changes shape with each) -->
-  <section class="scene scene-patterns" id="patterns" data-auto>
-    <div class="scene-pin">
-      <div class="wrap scene-grid">
-        <div class="scene-copy">
-          <p class="label">The seven patterns</p>
-          <h2 class="h2">Seven money patterns. What’s your mix?</h2>
-          <ol class="rows rows-tight" role="list">
-            <li class="row is-on" data-shape="p1"><span class="row-k">P1</span><span class="row-v"><b>Security Seeker</b> You know the value of feeling secure.</span></li>
-            <li class="row" data-shape="p2"><span class="row-k">P2</span><span class="row-v"><b>Confident Builder</b> You see what your money could become.</span></li>
-            <li class="row" data-shape="p3"><span class="row-k">P3</span><span class="row-v"><b>Quiet Worrier</b> You care deeply about getting it right.</span></li>
-            <li class="row" data-shape="p4"><span class="row-k">P4</span><span class="row-v"><b>Avid Optimist</b> You see possibility where others see risk.</span></li>
-            <li class="row" data-shape="p5"><span class="row-k">P5</span><span class="row-v"><b>Informed Analyst</b> You like to know before you leap.</span></li>
-            <li class="row" data-shape="p6"><span class="row-k">P6</span><span class="row-v"><b>Present Explorer</b> You know how to make the most of now.</span></li>
-            <li class="row" data-shape="p7"><span class="row-k">P7</span><span class="row-v"><b>Pragmatic Realist</b> You bring a practical perspective to money.</span></li>
-          </ol>
+      <div class="ring-col">
+        <div class="ring-box">
+          <svg data-rings="p1" viewBox="50 50 900 900" role="img" aria-label="Pattern rings for the Security Seeker mix"></svg>
+          <noscript><img src="/assets/brand/rings-l-on-light.svg" alt="MoneyPattern pattern rings" width="460" height="460"></noscript>
         </div>
-        <div class="scene-visual pattern-visual" aria-hidden="true">
-          <svg class="dial dial-pattern" data-dial="p1" viewBox="-150 -150 300 300"></svg>
-          <p class="dial-name" id="dial-name">Security Seeker</p>
-          <p class="dial-note">No one is just one. Your dial is drawn from your own mix, so no two are alike.</p>
-        </div>
+        <p class="pname" data-pattern-name>Security Seeker</p>
+        <p class="pcap">No one is just one. Your rings are drawn from your own mix, so no two are&nbsp;alike.</p>
       </div>
     </div>
   </section>
 
-  <!-- 6. HOW IT WORKS, AS NUMBERS -->
-  <section class="stats">
-    <div class="wrap">
-      <p class="label">How it works</p>
-      <h2 class="h2">Know your pattern. Make your next move.</h2>
-      <div class="stat-grid">
-        <div class="stat">
-          <p class="stat-n">5 min</p>
-          <p class="stat-h">Take the quiz.</p>
-          <p class="stat-p">How you think, feel and act with money, plus where you are today. No right or wrong answers.</p>
-        </div>
-        <div class="stat">
-          <p class="stat-n">7</p>
-          <p class="stat-h">Meet your pattern.</p>
-          <p class="stat-p">Your strengths, what tends to get in the way and one first move. Built on proven behavioral science used by financial advisors.</p>
-        </div>
-        <div class="stat">
-          <p class="stat-n">1</p>
-          <p class="stat-h">Make it stick with Rai.</p>
-          <p class="stat-p">One next move at a time, in everyday moments like payday or a market drop. Every quarter, see what’s changed.</p>
-        </div>
+  <!-- 5. MEET RAI -->
+  <section class="sec plum">
+    <div class="sec-in rai">
+      <div class="rai-copy">
+        <p class="eyebrow">Meet Rai</p>
+        <h2 class="title">Knowing is one thing. Doing is&nbsp;another.</h2>
+        <p class="lede">Meet Rai, your AI money coach. With your accounts linked, Rai helps you spot your pattern in everyday moments and choose one next&nbsp;move.</p>
+        <a class="btn btn-blue" href="https://43dulg.share-na2.hsforms.com/22HLqO_w1Su-4HiJ_sy_uVg" target="_blank" rel="noopener" data-signup="Join the waitlist">Discover your MoneyPattern <span aria-hidden="true">→</span></a>
       </div>
-      <a class="link" href="/how-it-works">See how it works <span aria-hidden="true">›</span></a>
-    </div>
-  </section>
-
-  <!-- 7. YOUR PATTERN: the ring moves through the seven patterns by itself -->
-  <section class="share">
-    <div class="wrap share-grid">
-      <div class="share-visual" aria-hidden="true">
-        <div class="pbox">
-          <svg class="ring" data-ring="p2" data-cycle data-labels data-name="Confident Builder" viewBox="-150 -150 300 300"></svg>
-          <p class="pbox-count"><span class="g"></span> · <span class="r"></span></p>
+      <div class="rai-card">
+        <div class="rai-who">
+          <img class="mark" src="/assets/brand/rings-s-plum-tile.svg" alt="" width="40" height="40">
+          <p><b>Rai</b>AI money coach</p>
+          <span class="tag">Payday</span>
         </div>
-      </div>
-      <div class="share-copy">
-        <p class="label">Your pattern</p>
-        <h2 class="h2">Your pattern has a fingerprint.</h2>
-        <p class="body">Blue blocks reaching out are your superpowers. Rose blocks reaching in are your roadblocks. Share yours, or link your partner and see where you meet and where you differ.</p>
-        <p class="fine">Sample patterns, for illustration.</p>
+        <p class="rai-msg">$340 in 48 hours after payday. If spending is a way to switch off after a busy week, it makes sense that it feels appealing. Leave the next nonessential purchase until tomorrow. See how you feel about it&nbsp;then.</p>
       </div>
     </div>
   </section>
 
-  <!-- 8. TRUST -->
-  <section class="trust">
-    <div class="wrap trust-grid">
-      <h2 class="h2">Your money.<br>Your business.</h2>
-      <div class="trust-item">
-        <p class="label">The method</p>
-        <p class="body">MoneyPattern is built on proven behavioral science used by financial advisors.</p>
-        <a class="link" href="/about">The thinking behind MoneyPattern <span aria-hidden="true">›</span></a>
-      </div>
-      <div class="trust-item">
-        <p class="label">Your data</p>
-        <p class="body">Your personal data is never sold. You choose which accounts Rai can access, and you can request deletion of your data.</p>
-        <a class="link" href="/about#your-data">Your data <span aria-hidden="true">›</span></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 9. PLANS -->
-  <section class="plans" id="plans">
-    <div class="wrap">
-      <p class="label">Plans</p>
-      <h2 class="h2">Your profile included. Your coach all year.</h2>
-      <div class="plan-grid plan-one">
-        <div class="plan plan-main">
-          <p class="plan-name">Essentials</p>
-          <ul class="plan-options" role="list">
-            <li>
-              <div>
-                <p class="plan-opt-name">Yearly <span class="plan-save">Save 34%</span></p>
-                <p class="plan-opt-note">$199 billed once a year</p>
-              </div>
-              <p class="plan-opt-price"><span>$16.58</span>/mo</p>
-            </li>
-            <li>
-              <div>
-                <p class="plan-opt-name">Monthly</p>
-                <p class="plan-opt-note">Billed every month</p>
-              </div>
-              <p class="plan-opt-price"><span>$24.99</span>/mo</p>
-            </li>
-          </ul>
-          <p class="body">Your full profile included, plus a year of coaching with Rai.</p>
-          <p class="cta-eyebrow">Discover your MoneyPattern on NYE 2027 and set your NY’s resolution</p>
-          <a class="btn btn-solid" href="https://43dulg.share-na2.hsforms.com/22HLqO_w1Su-4HiJ_sy_uVg" target="_blank" rel="noopener" data-signup="Join the waitlist">Join the waitlist <span aria-hidden="true">›</span></a>
-          <p class="fine">Renews at $199/year, or $24.99/month on monthly billing.</p>
-        </div>
+  <!-- 6. MEMBER REVIEWS: add more <figure class="review"> blocks and the arrows and dots appear -->
+  <section class="reviews" data-reviews aria-label="Member reviews">
+    <div class="sec-in">
+      <figure class="review">
+        <p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p>
+        <blockquote>“I always thought I was bad with money. Turns out I was just repeating my mom’s pattern. Seeing it written down changed how I spend, and how I&nbsp;feel.”</blockquote>
+        <figcaption><b>Priya&nbsp;S.</b><span>MoneyPattern member · Quiet&nbsp;Worrier</span></figcaption>
+      </figure>
+      <div class="review-nav" hidden>
+        <button type="button" data-prev aria-label="Previous review">←</button>
+        <div class="review-dots"></div>
+        <button type="button" data-next aria-label="Next review">→</button>
       </div>
     </div>
   </section>
 
-  <!-- 10. FAQ + GUIDE -->
-  <section class="faq">
-    <div class="wrap faq-grid">
-      <div>
-        <p class="label">Questions</p>
-        <div class="faq-list">
-          <div class="faq-item">
-            <button class="faq-q" type="button" aria-expanded="true" aria-controls="faq-1">Why MoneyPattern instead of a budgeting app?<span class="sign" aria-hidden="true">−</span></button>
-            <div class="faq-a" id="faq-1"><p>Budgeting apps help track and manage money. MoneyPattern helps you understand the behavior behind your decisions, then Rai, your AI money coach, helps you act on it.</p></div>
-          </div>
-          <!-- DRAFT ANSWERS BELOW (faq-2 to faq-6): review before going live -->
-          <div class="faq-item">
-            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-2">Is this just a personality quiz?<span class="sign" aria-hidden="true">+</span></button>
-            <div class="faq-a" id="faq-2" hidden><p>No. MoneyPattern is built on proven behavioral science used by financial advisors. It looks at how you think, feel and act with money, plus where you are today, and ends with your strengths, what tends to get in the way and one first move.</p></div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-3">Is this financial advice?<span class="sign" aria-hidden="true">+</span></button>
-            <div class="faq-a" id="faq-3" hidden><p>No. MoneyPattern provides educational insights and coaching. It is not investment, tax, legal or mental health advice. Rai coaches habits. It doesn’t give financial advice.</p></div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-5">Is my bank data safe?<span class="sign" aria-hidden="true">+</span></button>
-            <div class="faq-a" id="faq-5" hidden><p>You choose which accounts Rai can access, and you can request deletion of your data. Read our <a href="/privacy-policy">Privacy Policy</a> for the details.</p></div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-6">What if I have debt and I’m not investing yet?<span class="sign" aria-hidden="true">+</span></button>
-            <div class="faq-a" id="faq-6" hidden><p>MoneyPattern is about how you think and act with money, wherever you’re starting from. Your profile covers saving, spending, markets, investment and retirement, and your first move fits where you are today.</p></div>
+  <!-- 7. THE METHOD -->
+  <section class="sec band">
+    <div class="sec-in">
+      <h2>MoneyPattern is built on a behavioral profiling method used by financial&nbsp;advisers.</h2>
+      <a class="link" href="/about">The thinking behind MoneyPattern <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <!-- 8. MEMBERSHIP -->
+  <section class="sec">
+    <div class="sec-in member">
+      <div class="head">
+        <p class="eyebrow">Membership</p>
+        <h2 class="title">Your profile included. Your coach all&nbsp;year.</h2>
+      </div>
+      <div class="pick" role="radiogroup" aria-labelledby="pick-label">
+        <p class="eyebrow" id="pick-label">Choose your membership:</p>
+        <div class="opt opt-annual">
+          <p class="opt-flag">Best value: save 45% with annual</p>
+          <div class="opt-body">
+            <input class="vh" type="radio" name="membership" id="m-annual" value="annual" checked>
+            <label class="opt-row" for="m-annual">
+              <span class="radio" aria-hidden="true"></span>
+              <span class="opt-name"><b>Annual membership</b> <span class="tag">Save 45%</span></span>
+              <span class="opt-price"><s><span class="vh">Was </span>$29.99/month</s><b>$16.42/month</b><small>Billed $197/year</small></span>
+            </label>
+            <ul class="ticks">
+              <li>Your full MoneyPattern profile</li>
+              <li>A year of coaching with Rai, your AI money coach</li>
+              <li>One area of focus each month</li>
+              <li>You choose which accounts Rai can see</li>
+            </ul>
           </div>
         </div>
+        <div class="opt opt-monthly">
+          <input class="vh" type="radio" name="membership" id="m-monthly" value="monthly">
+          <label class="opt-row" for="m-monthly">
+            <span class="radio" aria-hidden="true"></span>
+            <span class="opt-name"><b>Monthly membership</b><small>Billed monthly</small></span>
+            <span class="opt-price"><b>$29.99/month</b></span>
+          </label>
+        </div>
+        <a class="btn btn-plum btn-wide" href="https://43dulg.share-na2.hsforms.com/22HLqO_w1Su-4HiJ_sy_uVg" target="_blank" rel="noopener" data-signup="Join the waitlist">Discover your MoneyPattern <span aria-hidden="true">→</span></a>
+        <p class="fine">Annual renews at $197/year and monthly at $29.99/month unless canceled. $16.42/month is the annual price divided by 12. The 45% saving compares $197 with 12 monthly payments ($359.88).</p>
       </div>
-      <div class="guide">
-        <p class="h3">Not quite ready? Get our free guide to the seven money patterns.</p>
-        <a class="btn btn-solid" href="https://43dulg.share-na2.hsforms.com/22HLqO_w1Su-4HiJ_sy_uVg" target="_blank" rel="noopener" data-signup="Get the guide">Get the guide <span aria-hidden="true">›</span></a>
-        <p class="fine">Receive the guide by email.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 11. CLOSING -->
-  <section class="closing" id="closing">
-    <svg class="ring ring-closing" data-ring="p2" viewBox="-150 -150 300 300" aria-hidden="true"></svg>
-    <div class="wrap closing-in">
-      <h2 class="display">Every money decision<br>follows a pattern.</h2>
-      <p class="closing-sub">Discover yours.</p>
-      <p class="cta-eyebrow">Discover your MoneyPattern on NYE 2027 and set your NY’s resolution</p>
-      <a class="btn btn-solid" href="https://43dulg.share-na2.hsforms.com/22HLqO_w1Su-4HiJ_sy_uVg" target="_blank" rel="noopener" data-signup="Join the waitlist">Join the waitlist <span aria-hidden="true">›</span></a>
     </div>
   </section>
 
 </main>
 
 <footer class="site-footer">
-  <div class="wrap foot-grid">
-    <div>
-      <p class="wordmark">MoneyPattern</p>
-      <p class="fine">Money, understood.</p>
-    </div>
-    <nav aria-label="Product"><p class="label">Product</p><a href="/how-it-works">How it works</a><a href="/plans">Plans</a></nav>
-    <nav aria-label="Company"><p class="label">Company</p><a href="/about">About</a></nav>
-    <nav aria-label="Your data"><p class="label">Your data</p><a href="/privacy-policy">Privacy</a><a href="/terms-of-use">Terms</a></nav>
+  <div class="foot-grid">
+    <div><p class="wordmark">MoneyPattern</p><p>Money, understood.</p></div>
+    <nav aria-label="Product"><p class="eyebrow">Product</p><a href="/how-it-works">How it works</a><a href="/plans">Plans</a></nav>
+    <nav aria-label="Company"><p class="eyebrow">Company</p><a href="/about">About</a></nav>
+    <nav aria-label="Your data"><p class="eyebrow">Your data</p><a href="/privacy-policy">Privacy</a><a href="/terms-of-use">Terms</a></nav>
   </div>
-  <div class="wrap foot-base">
+  <div class="foot-base">
     <p>© 2026 MoneyPattern</p>
     <p>MoneyPattern provides educational insights and coaching. It is not investment, tax, legal or mental health advice.</p>
   </div>
 </footer>
-
-<div class="sticky-cta is-hidden" id="sticky-cta">
-  <p>Find your pattern in 5 minutes.</p>
-  <a class="btn btn-solid btn-sm" href="https://43dulg.share-na2.hsforms.com/22HLqO_w1Su-4HiJ_sy_uVg" target="_blank" rel="noopener" data-signup="Join the waitlist">Join the waitlist <span aria-hidden="true">›</span></a>
-</div>
 
 </body>
 </html>
