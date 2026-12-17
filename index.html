@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/home/rings-home.css?v=1">
+<link rel="stylesheet" href="/assets/home/rings-home.css?v=2">
 <!-- flow.js is shared with the other pages: it runs the menu and the waitlist pop-up -->
 <script src="/assets/home/flow.js?v=14" defer></script>
 <script src="/assets/home/rings-home.js?v=1" defer></script>
@@ -280,14 +280,62 @@
     </div>
   </section>
 
+  <!-- 9. QUESTIONS + GUIDE (flow.js opens and closes the questions, one at a time) -->
+  <section class="sec qa-sec">
+    <div class="sec-in qa">
+      <div>
+        <h2 class="eyebrow">Questions</h2>
+        <div class="qa-list">
+          <div class="qa-item">
+            <button class="faq-q" type="button" aria-expanded="true" aria-controls="faq-1">Why MoneyPattern instead of a budgeting app?<span class="sign" aria-hidden="true">−</span></button>
+            <div class="qa-a" id="faq-1"><p>Budgeting apps help track and manage money. MoneyPattern helps you understand the behavior behind your decisions, then Rai, your AI money coach, helps you act on it.</p></div>
+          </div>
+          <div class="qa-item">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-2">Is this just a personality quiz?<span class="sign" aria-hidden="true">+</span></button>
+            <div class="qa-a" id="faq-2" hidden><p>No. MoneyPattern is built on proven behavioral science used by financial advisors. It looks at how you think, feel and act with money, plus where you are today, and ends with your strengths, what tends to get in the way and one first move.</p></div>
+          </div>
+          <div class="qa-item">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-3">Is this financial advice?<span class="sign" aria-hidden="true">+</span></button>
+            <div class="qa-a" id="faq-3" hidden><p>No. MoneyPattern provides educational insights and coaching. It is not investment, tax, legal or mental health advice. Rai coaches habits. It doesn’t give financial advice.</p></div>
+          </div>
+          <div class="qa-item">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-5">Is my bank data safe?<span class="sign" aria-hidden="true">+</span></button>
+            <div class="qa-a" id="faq-5" hidden><p>You choose which accounts Rai can access, and you can request deletion of your data. Read our <a href="/privacy-policy">Privacy Policy</a> for the details.</p></div>
+          </div>
+          <div class="qa-item">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-6">What if I have debt and I’m not investing yet?<span class="sign" aria-hidden="true">+</span></button>
+            <div class="qa-a" id="faq-6" hidden><p>MoneyPattern is about how you think and act with money, wherever you’re starting from. Your profile covers saving, spending, markets, investment and retirement, and your first move fits where you are today.</p></div>
+          </div>
+        </div>
+      </div>
+      <aside class="guide-box" aria-labelledby="guide-title">
+        <h2 id="guide-title">Not quite ready? Get our free guide to the seven money patterns.</h2>
+        <a class="btn btn-plum" href="https://43dulg.share-na2.hsforms.com/22HLqO_w1Su-4HiJ_sy_uVg" target="_blank" rel="noopener" data-signup="Get the guide">Get the guide <span aria-hidden="true">→</span></a>
+        <p class="fine">Receive the guide by email.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 10. CLOSING: the brandmark, large, running off the edge -->
+  <section class="closing">
+    <div class="closing-copy">
+      <p class="eyebrow">Your pattern</p>
+      <h2>Every money decision follows a&nbsp;pattern.</h2>
+      <a class="btn btn-plum" href="https://43dulg.share-na2.hsforms.com/22HLqO_w1Su-4HiJ_sy_uVg" target="_blank" rel="noopener" data-signup="Join the waitlist">Discover your MoneyPattern <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="closing-ring"><svg data-rings="p2" viewBox="0 0 1000 1000" aria-hidden="true"></svg></div>
+  </section>
+
 </main>
 
 <footer class="site-footer">
   <div class="foot-grid">
-    <div><p class="wordmark">MoneyPattern</p><p>Money, understood.</p></div>
-    <nav aria-label="Product"><p class="eyebrow">Product</p><a href="/how-it-works">How it works</a><a href="/plans">Plans</a></nav>
-    <nav aria-label="Company"><p class="eyebrow">Company</p><a href="/about">About</a></nav>
-    <nav aria-label="Your data"><p class="eyebrow">Your data</p><a href="/privacy-policy">Privacy</a><a href="/terms-of-use">Terms</a></nav>
+    <p class="wordmark">MoneyPattern</p>
+    <div class="foot-cols">
+      <nav aria-label="Product"><p class="eyebrow">Product</p><a href="/how-it-works">How it works</a><a href="/plans">Plans</a></nav>
+      <nav aria-label="Read"><p class="eyebrow">Read</p><a href="/about">About</a></nav>
+      <nav aria-label="Your data"><p class="eyebrow">Your data</p><a href="/privacy-policy">Privacy</a><a href="/terms-of-use">Terms</a><a href="mailto:support@moneypattern.ai">Support</a></nav>
+    </div>
   </div>
   <div class="foot-base">
     <p>© 2026 MoneyPattern</p>
