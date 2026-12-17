@@ -80,9 +80,10 @@
 
   /* On wide screens the film stands taller than the banner and is held a little above its middle, which leaves
      its bottom edge out of view. For the film's opening steps it is lowered on to that edge, so her heels show,
-     and it rises again as the camera does. ("--drop" is only used by the wide layout.) */
+     and it rises again as the camera does, a little over three seconds in. ("--drop" is only used by the wide
+     layout.) */
   function tilt() {
-    var d = Math.round(Math.min(0, H / 2 - .58 * filmH) * (1 - inOut(seg(swing.currentTime || 0, .7, 2.6))));
+    var d = Math.round(Math.min(0, H / 2 - .58 * filmH) * (1 - inOut(seg(swing.currentTime || 0, 2.9, 4.7))));
     if (d !== drop) { drop = d; swing.style.setProperty('--drop', d + 'px'); }
   }
   function step() { tilt(); if (swingOn && onScreen) requestAnimationFrame(step); else following = false; }
