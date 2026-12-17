@@ -15,13 +15,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/home/rings-home.css?v=3">
+<link rel="stylesheet" href="/assets/home/rings-enter.css?v=1">
+<link rel="preload" href="/assets/home/enter-dark.jpg?v=1" as="image">
+<!-- the opening sequence moves only where motion is welcome; otherwise its two banners stay as stills -->
+<script>if(window.matchMedia&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window&&'MutationObserver' in window)document.documentElement.classList.add('enter-on')</script>
 <!-- flow.js is shared with the other pages: it runs the menu and the waitlist pop-up -->
 <script src="/assets/home/flow.js?v=14" defer></script>
 <script src="/assets/home/rings-home.js?v=2" defer></script>
+<script src="/assets/home/rings-enter.js?v=1" defer></script>
 </head>
 <body>
 
-<header class="site-header" id="top">
+<header class="site-header" id="top" data-over>
   <div class="bar">
     <a class="wordmark" href="/" aria-label="MoneyPattern home">MoneyPattern</a>
     <div class="bar-nav">
@@ -44,20 +49,22 @@
 
 <main>
 
-  <!-- 1. HERO: the photo and the app change places -->
-  <section class="hero">
-    <div class="hero-copy">
-      <p class="eyebrow">The money app for how you really behave</p>
-      <h1>Money isn’t just math.<br> It’s behavior.</h1>
-      <p class="lede">MoneyPattern is an all-in-one financial psychology and coaching app that shows the generational pattern behind how you save, spend and invest. Take an assessment to understand yours, then your AI money coach helps you make your next move with confidence, right from your&nbsp;phone.</p>
-      <a class="btn btn-plum" href="https://43dulg.share-na2.hsforms.com/22HLqO_w1Su-4HiJ_sy_uVg" target="_blank" rel="noopener" data-signup="Join the waitlist">Get the app <span aria-hidden="true">→</span></a>
-    </div>
-    <div class="hero-visual">
-      <div class="alt alt-app" aria-hidden="true">
-        <div class="phone"><div class="phone-screen"><img src="/assets/home/flow-tour.jpg?v=2" alt="" width="588" height="1272"></div></div>
+  <!-- 1. THE OPENING: the dark banner closes down into the phone, the app starts up, the swing film plays behind -->
+  <section class="enter" data-enter>
+    <div class="enter-pin">
+      <div class="enter-panel" aria-hidden="true"></div>
+      <div class="enter-dark">
+        <div class="enter-words">
+          <p class="eyebrow">The money app for how you really behave</p>
+          <h1>Money isn’t just math.<br> It’s behavior.</h1>
+          <p class="lede">MoneyPattern is an all-in-one financial psychology and coaching app that shows the generational pattern behind how you save, spend and invest. Take an assessment to understand yours, then your AI money coach helps you make your next move with confidence, right from your&nbsp;phone.</p>
+          <a class="btn btn-blue" href="https://43dulg.share-na2.hsforms.com/22HLqO_w1Su-4HiJ_sy_uVg" target="_blank" rel="noopener" data-signup="Join the waitlist">Get the app <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="enter-cue" aria-hidden="true">Scroll <span>↓</span></p>
       </div>
-      <div class="alt alt-life">
-        <img src="/assets/home/hero-sun.jpg?v=1" alt="Woman smiling in the sun, eyes half closed" width="970" height="1172" fetchpriority="high">
+      <div class="enter-scene" aria-hidden="true">
+        <video class="enter-swing" muted loop playsinline preload="none" tabindex="-1" poster="/assets/home/enter-swing.jpg?v=1"><source src="/assets/home/enter-swing.mp4?v=1" type="video/mp4"></video>
+        <div class="phone enter-phone"><div class="phone-screen"><video class="enter-app" muted loop playsinline preload="none" tabindex="-1" poster="/assets/home/flow-tour.jpg?v=2" width="588" height="1272"><source src="/assets/home/flow-tour.mp4?v=1" type="video/mp4"></video></div></div>
       </div>
     </div>
   </section>
