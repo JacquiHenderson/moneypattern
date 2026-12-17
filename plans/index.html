@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Plans — MoneyPattern</title>
-<meta name="description" content="Every membership begins with your personal MoneyPattern, then Rai, your AI money coach, helps you work on it, one move at a time. Choose Essentials, Coach or your profile on its own.">
+<meta name="description" content="Every membership begins with your personal MoneyPattern, then Rai, your AI money coach, helps you work on it, one move at a time. One membership, billed by the year or by the month.">
 <meta name="theme-color" content="#F3EEE5">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/brand/rai-icon-48.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/brand/rai-icon-512.png">
@@ -14,10 +14,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&display=swap" rel="stylesheet">
-<!-- rings-home.css is shared with the homepage (type, header, buttons, questions, closing band, footer); rings-plans.css is this page's own -->
+<!-- rings-home.css is shared with the homepage (type, header, buttons, the membership block, questions, footer); rings-plans.css is this page's own -->
 <link rel="stylesheet" href="/assets/home/rings-home.css?v=5">
-<link rel="stylesheet" href="/assets/home/rings-plans.css?v=1">
-<!-- flow.js runs the menu, the waitlist pop-up and the questions; rings-home.js draws the brandmark, in the example result and in the closing banner -->
+<link rel="stylesheet" href="/assets/home/rings-plans.css?v=2">
+<!-- flow.js runs the menu, the waitlist pop-up and the questions; rings-home.js draws the brandmark in the closing banner -->
 <script src="/assets/home/flow.js?v=14" defer></script>
 <script src="/assets/home/rings-home.js?v=3" defer></script>
 </head>
@@ -53,148 +53,53 @@
       <h1>Coaching that starts with you. Your profile included.</h1>
       <p class="lede">Every membership begins with your personal MoneyPattern, then Rai helps you work on it, one move at a time.</p>
       <a class="btn btn-blue" id="hero-cta" href="https://43dulg.share-na2.hsforms.com/22HLqO_w1Su-4HiJ_sy_uVg" target="_blank" rel="noopener" data-signup="Join the waitlist">Discover your MoneyPattern <span aria-hidden="true">→</span></a>
-      <p class="fine">About 5 minutes. Choose your plan when your profile is ready.</p>
+      <p class="fine">About 15 minutes. Choose your plan when your profile is ready.</p>
     </div>
   </section>
 
-  <!-- 2. MEMBERSHIP: the two plans side by side, then what each includes. The Annual / Monthly switch is two radio
-       buttons; rings-plans.css swaps the ".b-annual" and ".b-monthly" wording to follow it (no script). -->
-  <section class="sec tiers-sec" id="membership">
-    <div class="sec-in">
-      <div class="tiers-head">
-        <div class="head">
-          <p class="eyebrow">Membership</p>
-          <h2 class="title">Personal progress, not generic advice.</h2>
-          <p class="lede">Choose the coaching that fits what you want to work on. Your profile comes first, either way.</p>
-        </div>
-        <fieldset class="bill">
-          <legend class="vh">Show prices for</legend>
-          <input class="vh" type="radio" name="billing" id="bill-annual" value="annual" checked>
-          <label for="bill-annual">Annual <span class="tag">Save up to $100.88</span></label>
-          <input class="vh" type="radio" name="billing" id="bill-monthly" value="monthly">
-          <label for="bill-monthly">Monthly</label>
-        </fieldset>
+  <!-- 2. MEMBERSHIP: one membership, billed by the year or by the month (the same block as the homepage's) -->
+  <section class="sec" id="membership">
+    <div class="sec-in member">
+      <div class="head">
+        <p class="eyebrow">Membership</p>
+        <h2 class="title">Personal progress, not generic advice.</h2>
+        <p class="lede">One membership. Your profile comes first, then Rai helps you work on it, one move at a time.</p>
+        <p class="member-note">Take the 15-minute assessment first. Choose monthly or annual when your profile is ready.</p>
       </div>
-
-      <div class="tiers">
-        <div class="tiers-main">
-          <div class="tier-pair">
-            <article class="tier tier-pick">
-              <div class="tier-top">
-                <h3>Essentials</h3>
-                <span class="tag">Recommended</span>
-              </div>
-              <p class="tier-for">For understanding your everyday money decisions and building more considered habits.</p>
-              <p class="price">
-                <span class="b-annual"><b>$129/year</b> <small>or $14.99/month</small></span>
-                <span class="b-monthly"><b>$14.99/month</b> <small>or $129/year</small></span>
-              </p>
-              <p class="per b-annual">About 35¢ a day on annual billing. Annual saving: $50.88 compared with 12 monthly payments.</p>
-              <p class="per b-monthly">About 49¢ a day on monthly billing. Annual saving: $50.88 compared with 12 monthly payments.</p>
-              <ul class="ticks">
-                <li>Your full MoneyPattern profile, included</li>
-                <li>Personal AI coaching with Rai</li>
-                <li>Connected account insights</li>
-                <li>Personal next moves</li>
-                <li>Monthly focus</li>
-                <li>Quarterly re-profile</li>
-              </ul>
-              <p class="renew">Renews at $129/year, or $14.99/month on monthly billing.</p>
-              <p class="have b-annual"><b>Already have your profile?</b> Pay $90 more for your first year. Total paid: $129.</p>
-              <p class="have b-monthly"><b>Already have your profile?</b> Your $39 goes toward your first year on an annual plan. The credit does not apply to monthly plans.</p>
-            </article>
-            <article class="tier">
-              <div class="tier-top">
-                <h3>Coach</h3>
-              </div>
-              <p class="tier-for">For exploring your money behavior more deeply, including investing and retirement decisions.</p>
-              <p class="price">
-                <span class="b-annual"><b>$199/year</b> <small>or $24.99/month</small></span>
-                <span class="b-monthly"><b>$24.99/month</b> <small>or $199/year</small></span>
-              </p>
-              <p class="per b-annual">About 55¢ a day on annual billing. Annual saving: $100.88 compared with 12 monthly payments.</p>
-              <p class="per b-monthly">About 82¢ a day on monthly billing. Annual saving: $100.88 compared with 12 monthly payments.</p>
-              <ul class="ticks">
-                <li>Your full MoneyPattern profile, included</li>
-                <li>Everything in Essentials</li>
-                <li>Deeper investing and retirement behavior coaching</li>
-                <li>Additional routes to human professional help</li>
-              </ul>
-              <p class="renew">Renews at $199/year, or $24.99/month on monthly billing.</p>
-              <p class="have b-annual"><b>Already have your profile?</b> Pay $160 more for your first year. Total paid: $199.</p>
-              <p class="have b-monthly"><b>Already have your profile?</b> Your $39 goes toward your first year on an annual plan. The credit does not apply to monthly plans.</p>
-            </article>
+      <div class="pick" role="radiogroup" aria-labelledby="pick-label">
+        <p class="eyebrow" id="pick-label">Choose your membership:</p>
+        <div class="opt opt-annual">
+          <p class="opt-flag">Best value: save 45% with annual</p>
+          <div class="opt-body">
+            <input class="vh" type="radio" name="membership" id="m-annual" value="annual" checked>
+            <label class="opt-row" for="m-annual">
+              <span class="radio" aria-hidden="true"></span>
+              <span class="opt-name"><b>Annual membership</b> <span class="tag">Save 45%</span></span>
+              <span class="opt-price"><s><span class="vh">Was </span>$29.99/month</s><b>$16.42/month</b><small>Billed $197/year</small></span>
+            </label>
+            <ul class="ticks">
+              <li>Your full MoneyPattern profile</li>
+              <li>A year of coaching with Rai, your AI money coach</li>
+              <li>One area of focus each month</li>
+              <li>You choose which accounts Rai can see</li>
+            </ul>
           </div>
-          <p class="tiers-note">Daily equivalents use annual price divided by 365; actual billing is monthly or annual. Monthly equivalents are about 49¢ and 82¢ per day using annualized monthly cost. Assessment credit applies to first annual plan only.</p>
         </div>
-
-        <div class="cmp">
-          <table>
-            <colgroup><col><col class="c-plan"><col class="c-plan"></colgroup>
-            <thead>
-              <tr><th scope="col">Compare what’s included</th><th scope="col">Essentials</th><th scope="col">Coach</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">AI coaching with Rai</th><td><span class="yes"><span class="vh">Included</span></span></td><td><span class="yes"><span class="vh">Included</span></span></td></tr>
-              <tr><th scope="row">Connected account insights</th><td><span class="yes"><span class="vh">Included</span></span></td><td><span class="yes"><span class="vh">Included</span></span></td></tr>
-              <tr><th scope="row">Personal next moves</th><td><span class="yes"><span class="vh">Included</span></span></td><td><span class="yes"><span class="vh">Included</span></span></td></tr>
-              <tr><th scope="row">Monthly focus</th><td><span class="yes"><span class="vh">Included</span></span></td><td><span class="yes"><span class="vh">Included</span></span></td></tr>
-              <tr><th scope="row">Quarterly re-profile</th><td><span class="yes"><span class="vh">Included</span></span></td><td><span class="yes"><span class="vh">Included</span></span></td></tr>
-              <tr><th scope="row">Saving and spending behavior</th><td><span class="yes"><span class="vh">Included</span></span></td><td><span class="yes"><span class="vh">Included</span></span></td></tr>
-              <tr><th scope="row">Deeper investing and retirement coaching</th><td><span class="no"><span class="vh">Not included</span></span></td><td><span class="yes"><span class="vh">Included</span></span></td></tr>
-              <tr><th scope="row">General support resources</th><td><span class="yes"><span class="vh">Included</span></span></td><td><span class="yes"><span class="vh">Included</span></span></td></tr>
-              <tr><th scope="row">Monthly price</th><td>$14.99</td><td>$24.99</td></tr>
-              <tr><th scope="row">Annual price / renewal</th><td>$129</td><td>$199</td></tr>
-              <tr><th scope="row">First year if you already have your profile</th><td>$90</td><td>$160</td></tr>
-            </tbody>
-          </table>
+        <div class="opt opt-monthly">
+          <input class="vh" type="radio" name="membership" id="m-monthly" value="monthly">
+          <label class="opt-row" for="m-monthly">
+            <span class="radio" aria-hidden="true"></span>
+            <span class="opt-name"><b>Monthly membership</b><small>Billed monthly</small></span>
+            <span class="opt-price"><b>$29.99/month</b></span>
+          </label>
         </div>
+        <a class="btn btn-plum btn-wide" href="https://43dulg.share-na2.hsforms.com/22HLqO_w1Su-4HiJ_sy_uVg" target="_blank" rel="noopener" data-signup="Join the waitlist">Discover your MoneyPattern <span aria-hidden="true">→</span></a>
+        <p class="fine">Annual renews at $197/year and monthly at $29.99/month unless canceled. $16.42/month is the annual price divided by 12. The 45% saving compares $197 with 12 monthly payments ($359.88).</p>
       </div>
-
-      <div class="tiers-cta">
-        <a class="btn btn-blue" href="https://43dulg.share-na2.hsforms.com/22HLqO_w1Su-4HiJ_sy_uVg" target="_blank" rel="noopener" data-signup="Join the waitlist">Discover your MoneyPattern <span aria-hidden="true">→</span></a>
-        <p>Take the 5-minute quiz first. Choose your plan when your profile is ready.</p>
-      </div>
-      <p class="tiers-legal">MoneyPattern provides educational insights and coaching. It is not investment, tax, legal or mental health advice.</p>
     </div>
   </section>
 
-  <!-- 3. PROFILE ONLY, beside an example result (the brandmark in Security Seeker's arrangement, drawn by rings-home.js) -->
-  <section class="sec solo" id="profile-only">
-    <div class="sec-in">
-      <div class="solo-copy">
-        <p class="eyebrow">Or start smaller</p>
-        <h2>Profile only.</h2>
-        <p class="solo-price"><b>$39</b> <span>one-time payment</span></p>
-        <p class="solo-what">Discover the behavior behind your money decisions using a method financial advisers use.</p>
-        <div class="solo-list">
-          <p class="eyebrow">What’s included</p>
-          <ul>
-            <li>Your archetype</li>
-            <li>Natural strengths</li>
-            <li>Potential roadblocks</li>
-            <li>Behavior across five areas of money</li>
-            <li>One first move based on your current circumstances</li>
-          </ul>
-        </div>
-        <p class="solo-note">Your profile is included with any annual plan. If you start with the profile alone and join later, the $39 goes toward your first year.</p>
-        <a class="btn btn-line" href="https://43dulg.share-na2.hsforms.com/22HLqO_w1Su-4HiJ_sy_uVg" target="_blank" rel="noopener" data-signup="Join the waitlist">Discover your MoneyPattern <span aria-hidden="true">→</span></a>
-      </div>
-      <figure class="result">
-        <span class="tag">Illustrative result</span>
-        <div class="result-ring"><svg data-rings="p1" viewBox="0 0 1000 1000" aria-hidden="true"></svg></div>
-        <p class="eyebrow">Your MoneyPattern</p>
-        <h3>Security Seeker</h3>
-        <p class="result-say">Your safety net is a strength.</p>
-        <dl>
-          <div><dt>Your superpower</dt><dd>Thinking ahead.</dd></div>
-          <div><dt>Your first move</dt><dd>Put a number on enough.</dd></div>
-        </dl>
-      </figure>
-    </div>
-  </section>
-
-  <!-- 4. WHAT YOU'RE PAYING FOR -->
+  <!-- 3. WHAT YOU'RE PAYING FOR -->
   <section class="sec paying">
     <div class="sec-in">
       <div class="head">
@@ -222,7 +127,7 @@
     </div>
   </section>
 
-  <!-- 5. UNDERSTOOD. PROTECTED. IN CONTROL. -->
+  <!-- 4. UNDERSTOOD. PROTECTED. IN CONTROL. -->
   <section class="sec plum promise">
     <div class="sec-in">
       <h2>Understood. Protected. In control.</h2>
@@ -247,7 +152,7 @@
     </div>
   </section>
 
-  <!-- 6. PRICING QUESTIONS (flow.js opens and closes them, one at a time) -->
+  <!-- 5. PRICING QUESTIONS (flow.js opens and closes them, one at a time) -->
   <section class="sec pfaq">
     <div class="sec-in">
       <div class="pfaq-head">
@@ -257,16 +162,16 @@
       </div>
       <div class="qa-list">
         <div class="qa-item">
-          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-1">Why pay for the quiz?<span class="sign" aria-hidden="true">+</span></button>
-          <div class="qa-a" id="faq-1" hidden><p>Your MoneyPattern uses a method financial advisers use to show the behavior behind your money decisions. You get your archetype, your natural strengths, your potential roadblocks, your behavior across five areas of money and one first move based on your current circumstances.</p></div>
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-1">What’s included in membership?<span class="sign" aria-hidden="true">+</span></button>
+          <div class="qa-a" id="faq-1" hidden><p>Your full MoneyPattern profile, coaching with Rai, your AI money coach, and one area of focus each month. Every quarter you revisit your MoneyPattern and decide where to focus next. You choose which accounts Rai can see.</p></div>
         </div>
         <div class="qa-item">
-          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-2">What if I only want my result?<span class="sign" aria-hidden="true">+</span></button>
-          <div class="qa-a" id="faq-2" hidden><p>Choose Profile only: a one-time payment of $39. If you join later, the $39 goes toward your first year on an annual plan.</p></div>
+          <button class="faq-q" type="button" aria-expanded="true" aria-controls="faq-2">What’s the difference between annual and monthly?<span class="sign" aria-hidden="true">−</span></button>
+          <div class="qa-a" id="faq-2"><p>It’s the same membership either way. Annual is billed at $197/year, which works out at $16.42/month. Monthly is billed at $29.99/month. Over 12 months that is $197 against $359.88, a saving of 45%.</p></div>
         </div>
         <div class="qa-item">
-          <button class="faq-q" type="button" aria-expanded="true" aria-controls="faq-3">How does the $39 credit work?<span class="sign" aria-hidden="true">−</span></button>
-          <div class="qa-a" id="faq-3"><p>Choose an annual plan and your $39 assessment goes toward your first year. Pay $90 more for Essentials or $160 more for Coach. The credit does not apply to monthly plans.</p></div>
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-3">When do I choose my membership?<span class="sign" aria-hidden="true">+</span></button>
+          <div class="qa-a" id="faq-3" hidden><p>After your profile. Take the 15-minute assessment first, then choose monthly or annual when your profile is ready.</p></div>
         </div>
         <div class="qa-item">
           <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-4">How do I cancel?<span class="sign" aria-hidden="true">+</span></button>
@@ -276,14 +181,17 @@
     </div>
   </section>
 
-  <!-- 7. CLOSING: the homepage's banner. The brandmark, large, running off the edge; it draws in and moves through the seven patterns (rings-home.js) -->
-  <section class="closing" id="closing">
-    <div class="closing-copy">
-      <p class="eyebrow">Your pattern</p>
-      <h2>Every money decision follows a&nbsp;pattern.</h2>
-      <a class="btn btn-plum" href="https://43dulg.share-na2.hsforms.com/22HLqO_w1Su-4HiJ_sy_uVg" target="_blank" rel="noopener" data-signup="Join the waitlist">Discover your MoneyPattern <span aria-hidden="true">→</span></a>
+  <!-- 6. CLOSING: this page's own, from the Plans design. The brandmark, whole, at the right; it moves through the seven patterns (rings-home.js) -->
+  <section class="pclose" id="closing">
+    <div class="sec-in">
+      <div class="pclose-copy">
+        <h2>See the pattern. <br>Own the next move.</h2>
+        <p class="lede">Start by understanding yourself. Decide where to go from there.</p>
+        <a class="btn btn-plum" href="https://43dulg.share-na2.hsforms.com/22HLqO_w1Su-4HiJ_sy_uVg" target="_blank" rel="noopener" data-signup="Join the waitlist">Discover your MoneyPattern <span aria-hidden="true">→</span></a>
+        <p class="fine">About 15 minutes. Your profile included with membership.</p>
+      </div>
+      <div class="pclose-ring"><svg data-rings="p2" data-rings-cycle viewBox="0 0 1000 1000" aria-hidden="true"></svg></div>
     </div>
-    <div class="closing-ring"><svg data-rings="p2" data-rings-cycle viewBox="0 0 1000 1000" aria-hidden="true"></svg></div>
   </section>
 
 </main>

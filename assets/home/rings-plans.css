@@ -16,7 +16,14 @@ dl,dd{margin:0}
 .plans-hero .btn{margin-top:32px}
 .plans-hero .fine{margin-top:16px;font-size:14px;color:var(--soft)}
 
-/* ---------- Membership: two plans, and what each includes ---------- */
+/* ---------- Membership ---------- */
+/* One membership, in the homepage's own block (".member", ".pick" and ".opt" are in rings-home.css). */
+.member-note{max-width:580px;margin-top:6px;font-size:16px;line-height:1.5}
+.member .lede{max-width:580px}
+
+/* The page first went out with two plans side by side, a compare table and a "Profile only" offer. A browser can
+   show a copy of that page it kept with this newer stylesheet, so those blocks are still styled, from here down
+   to "What you're paying for". */
 .tiers-sec{padding-block:clamp(64px,7.78vw,112px)}
 .tiers-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px 48px;margin-bottom:40px}
 .tiers-head .title{max-width:760px}
@@ -123,6 +130,17 @@ dl,dd{margin:0}
 .pfaq .link{border-bottom:1px solid var(--ink)}
 .pfaq .qa-list{margin-top:0}
 
+/* ---------- Closing: the words, with the brandmark whole at the right ---------- */
+.pclose{padding:clamp(72px,10.4vw,150px) var(--gutter);background:var(--blue)}
+.pclose .sec-in{display:flex;align-items:center;justify-content:space-between;gap:48px}
+.pclose-copy{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.pclose h2{font:500 clamp(36px,4.45vw,64px)/1.05 var(--sans);letter-spacing:-.025em}
+.pclose .lede{margin-top:22px;font-size:clamp(17px,1.39vw,20px)}
+.pclose .btn{margin-top:28px}
+.pclose .fine{margin-top:22px;font-size:14px}
+.pclose-ring{flex:none;width:clamp(220px,22.5vw,324px);aspect-ratio:1;margin-right:clamp(0px,.9vw,13px)}
+.pclose-ring svg{display:block;width:100%;height:100%}
+
 /* ---------- Narrower screens ---------- */
 @media (max-width:1100px){
   .tiers{grid-template-columns:1fr}
@@ -133,8 +151,12 @@ dl,dd{margin:0}
   .result{justify-self:center}
   .pay-grid{grid-template-columns:1fr;margin-top:32px}
 }
+@media (max-width:700px){
+  .pclose .sec-in{flex-direction:column;align-items:stretch;gap:44px}
+  .pclose-ring{align-self:center;width:min(220px,60vw);margin-right:0}
+}
 @media (max-width:600px){
-  .plans-hero .btn,.tiers-cta .btn,.solo-copy .btn{width:100%}
+  .plans-hero .btn,.tiers-cta .btn,.solo-copy .btn,.pclose .btn{width:100%}
   .tiers-head{margin-bottom:28px}
   .bill{width:100%}
   .bill label{flex:1;justify-content:center;padding:0 10px}
