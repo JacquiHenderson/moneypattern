@@ -16,7 +16,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Inter+Tight:wght@300;400&family=Libre+Baskerville:ital@0;1&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/home/flow.css?v=40">
+<!-- the closing banner and the footer are the homepage's -->
+<link rel="stylesheet" href="/assets/home/rings-foot.css?v=1">
 <script src="/assets/home/flow.js?v=14" defer></script>
+<script src="/assets/home/rings-home.js?v=3" defer></script>
 </head>
 <body class="page-legal">
 
@@ -913,17 +916,25 @@
 
 </main>
 
-<footer class="site-footer">
-  <div class="wrap foot-grid">
-    <div>
-      <p class="wordmark">MoneyPattern</p>
-      <p class="fine">Money, understood.</p>
-    </div>
-    <nav aria-label="Product"><p class="label">Product</p><a href="/how-it-works">How it works</a></nav>
-    <nav aria-label="Company"><p class="label">Company</p><a href="/about">About</a></nav>
-    <nav aria-label="Your data"><p class="label">Your data</p><a href="/privacy-policy">Privacy</a><a href="/terms-of-use">Terms</a></nav>
+<!-- The bottom of the page is the homepage's: its closing banner and its footer (rings-foot.css; the ring is drawn by rings-home.js) -->
+<section class="closing">
+  <div class="closing-copy">
+    <p class="eyebrow">Your pattern</p>
+    <h2>Every money decision follows a&nbsp;pattern.</h2>
+    <a class="btn btn-plum" href="https://43dulg.share-na2.hsforms.com/22HLqO_w1Su-4HiJ_sy_uVg" target="_blank" rel="noopener" data-signup="Join the waitlist">Discover your MoneyPattern <span aria-hidden="true">→</span></a>
   </div>
-  <div class="wrap foot-base">
+  <div class="closing-ring"><svg data-rings="p2" data-rings-cycle viewBox="0 0 1000 1000" aria-hidden="true"></svg></div>
+</section>
+<footer class="site-footer">
+  <div class="foot-grid">
+    <p class="wordmark">MoneyPattern</p>
+    <div class="foot-cols">
+      <nav aria-label="Product"><p class="eyebrow">Product</p><a href="/how-it-works">How it works</a></nav>
+      <nav aria-label="Read"><p class="eyebrow">Read</p><a href="/about">About</a></nav>
+      <nav aria-label="Your data"><p class="eyebrow">Your data</p><a href="/privacy-policy">Privacy</a><a href="/terms-of-use">Terms</a><a href="mailto:support@moneypattern.ai">Support</a></nav>
+    </div>
+  </div>
+  <div class="foot-base">
     <p>© 2026 MoneyPattern</p>
     <p>MoneyPattern provides educational insights and coaching. It is not investment, tax, legal or mental health advice.</p>
   </div>
