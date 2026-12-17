@@ -23,8 +23,22 @@
 .enter-swing{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
 /* a little shade at the top keeps the header readable over the sky */
 .enter-scene::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:220px;background:linear-gradient(rgba(18,10,8,.6),rgba(18,10,8,0));pointer-events:none}
-.enter-phone{position:relative;z-index:2;--pw:min(300px,68vw);box-shadow:0 50px 90px rgba(24,10,4,.5),0 0 0 1px rgba(244,241,234,.16)}
-.enter-phone .phone-screen{aspect-ratio:588/1272;transform:translateZ(0)}
+/* The phone is drawn as an iPhone: a titanium band, the black border round the glass and the side buttons.
+   The status bar and the island belong to the app film, so only the camera's lens is added on top. */
+.enter-phone{position:relative;z-index:2;--pw:min(300px,68vw);--band:calc(var(--pw) * .012);border-radius:calc(var(--pw) * .164);
+  background:linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,0) 9%,rgba(0,0,0,0) 90%,rgba(0,0,0,.28)),linear-gradient(98deg,#5B5650 0%,#D9D4CB 5%,#928D85 15%,#A9A49B 50%,#7E7972 85%,#DDD8CF 95%,#5F5A54 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),inset 0 0 1px 2px rgba(40,34,28,.35),0 64px 90px -26px rgba(20,8,2,.62),0 30px 46px -22px rgba(0,0,0,.5)}
+.enter-phone::before{content:"";position:absolute;inset:var(--band);border-radius:calc(var(--pw) * .152);background:#060607;box-shadow:0 0 0 1px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.08)}
+/* light falling across the glass */
+.enter-phone::after{content:"";position:absolute;z-index:2;inset:var(--band);border-radius:calc(var(--pw) * .152);background:linear-gradient(118deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 20%,rgba(255,255,255,0) 34%);pointer-events:none}
+.enter-phone .phone-screen{z-index:1;aspect-ratio:588/1272;border-radius:calc(var(--pw) * .13);background:#F3EEE5;transform:translateZ(0)}
+.enter-phone .phone-screen::after{content:"";position:absolute;left:59.9%;top:3.77%;width:2.3%;aspect-ratio:1;margin:-1.15% 0 0 -1.15%;border-radius:50%;background:radial-gradient(circle at 38% 34%,#3D4A68 0,#161C30 34%,#05060A 64%,#000 100%);opacity:.85}
+.ip-btn{position:absolute;width:calc(var(--pw) * .011);border-radius:calc(var(--pw) * .005);background:linear-gradient(90deg,#57524C,#C2BDB4 46%,#8A857D);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(0,0,0,.3)}
+.ip-action,.ip-up,.ip-down{left:calc(var(--pw) * -.008)}
+.ip-side{right:calc(var(--pw) * -.008);top:29.5%;height:10.6%;background:linear-gradient(270deg,#57524C,#C2BDB4 46%,#8A857D)}
+.ip-action{top:19.6%;height:3.5%}
+.ip-up{top:27.2%;height:6.3%}
+.ip-down{top:35.6%;height:6.3%}
 .enter-app{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
 
 /* ---------- The moving version: one pinned screen, driven by the scroll ---------- */
