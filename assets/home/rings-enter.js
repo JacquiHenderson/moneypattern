@@ -11,7 +11,7 @@
   var pin = sec.querySelector('.enter-pin');
   var panel = sec.querySelector('.enter-panel');
   var words = sec.querySelector('.enter-words');
-  var cue = sec.querySelector('.enter-cue');
+  var cue = sec.querySelector('.enter-scroll');
   var phone = sec.querySelector('.enter-phone');
   var screen = phone.querySelector('.phone-screen');
   var app = sec.querySelector('.enter-app');
@@ -82,7 +82,6 @@
     var w = seg(p, 0, .13);
     words.style.opacity = 1 - w;
     words.style.transform = 'translateY(' + (-48 * w) + 'px)';
-    if (cue) cue.style.opacity = 1 - seg(p, 0, .05);
     sec.classList.toggle('is-in', w === 1);
 
     /* the app starts from its opening frame each time the screen arrives */
@@ -107,6 +106,21 @@
   }).observe(sec);
   if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
   window.addEventListener('scroll', function () { start(); queue(); }, { passive: true });
+
+  /* the scroll cue plays the sequence through: an eased scroll down to where the phone has settled, which gives
+     way the moment the reader scrolls for themselves */
+  var run = 0;
+  function halt() { if (run) { cancelAnimationFrame(run); run = 0; } }
+  if (cue) cue.addEventListener('click', function () {
+    halt();
+    var from = window.pageYOffset, to = from + sec.getBoundingClientRect().top + (sec.offsetHeight - H) * .9, t0 = performance.now();
+    (function step(now) {
+      var u = clamp((now - t0) / 2600);
+      window.scrollTo(0, mix(from, to, inOut(u)));
+      run = u < 1 ? requestAnimationFrame(step) : 0;
+    })(t0);
+  });
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (e) { window.addEventListener(e, halt, { passive: true }); });
 
   window.addEventListener('resize', relayout);
   if ('ResizeObserver' in window) new ResizeObserver(relayout).observe(pin);

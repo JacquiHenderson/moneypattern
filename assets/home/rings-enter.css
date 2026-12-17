@@ -17,9 +17,17 @@
 .enter .lede{max-width:660px;color:rgba(34,26,31,.84)}
 .enter .btn{margin-top:10px}
 .enter-words .btn-blue{background:var(--plum);color:var(--light)}
-.enter-cue{display:none;position:absolute;left:0;right:0;bottom:30px;font:400 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;text-align:center;color:rgba(34,26,31,.74)}
-.enter-cue span{display:inline-block;margin-left:6px;animation:enterCue 1.8s ease-in-out infinite}
-@keyframes enterCue{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
+/* The scroll cue, under the headline: the word, and the icon's ring of spokes on its plum tile with an arrow in
+   the centre. The arrow drops through and comes back in from above, while a light runs down the spokes with it.
+   It only shows in the moving version, where there is a sequence to scroll through. */
+/* ".enter-cue" was the old cue at the foot of the banner; a page kept from then should not show it unstyled */
+.enter-cue{display:none}
+.enter-scroll{display:none;align-items:center;gap:16px;margin-top:22px;padding:0;border:0;background:none;font:500 20px/1 var(--sans);letter-spacing:-.01em;cursor:pointer}
+.scroll-mark{flex:none;display:block;width:56px;height:56px;overflow:hidden}
+.scroll-spokes line{opacity:.5;animation:scrollSpoke 2.4s ease-in-out infinite;animation-delay:calc(var(--t) * .8s + .1s)}
+.scroll-arrow{animation:scrollArrow 2.4s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes scrollSpoke{0%,46%,100%{opacity:.5}16%{opacity:1}}
+@keyframes scrollArrow{0%{transform:translateY(-64px);opacity:0}22%,52%{transform:none;opacity:1}78%,100%{transform:translateY(64px);opacity:0}}
 .enter-panel{display:none}
 
 /* ---------- Banner 2: the swing film, with the app in the phone ---------- */
@@ -63,7 +71,7 @@
 .enter-on :is(.enter-lead,.enter-dark){position:absolute;z-index:3;inset:0;min-height:0;padding:calc(var(--ehead) + 16px) var(--gutter) 72px;background:none}
 .enter-on .enter.is-in :is(.enter-lead,.enter-dark){visibility:hidden}
 .enter-on .enter-words{will-change:opacity,transform}
-.enter-on .enter-cue{display:block}
+.enter-on .enter-scroll{display:inline-flex}
 .enter-on .enter-scene{position:absolute;z-index:1;inset:0;padding:calc(var(--ehead) + 12px) var(--gutter) 36px}
 .enter-on .enter-phone{--pw:min(340px,68vw,calc((100vh - var(--ehead) - 96px) / 2.084));--pw:min(340px,68vw,calc((100dvh - var(--ehead) - 96px) / 2.084));opacity:0;will-change:opacity,transform}
 
@@ -79,7 +87,8 @@
   .enter .btn{width:100%}
   .enter-words{gap:18px}
   .enter-on :is(.enter-lead,.enter-dark){padding-bottom:56px}
-  .enter-cue{bottom:20px}
+  .enter-scroll{gap:14px;margin-top:16px;font-size:18px}
+  .scroll-mark{width:52px;height:52px}
 }
 /* short screens: keep the words inside the pinned banner */
 @media (max-height:700px){
@@ -89,9 +98,9 @@
   .enter-on .enter .btn{margin-top:4px}
 }
 @media (max-height:600px){
-  .enter-on .enter-cue{display:none}
   .enter-on :is(.enter-lead,.enter-dark){padding-bottom:20px}
 }
 @media (prefers-reduced-motion:reduce){
-  .enter-cue span{animation:none}
+  .scroll-spokes line,.scroll-arrow{animation:none}
+  .scroll-spokes line{opacity:1}
 }
