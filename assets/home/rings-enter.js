@@ -1,5 +1,5 @@
-/* Homepage opening sequence. The scroll position drives everything: the dark banner closes down to the phone's
-   screen, the phone's frame arrives round it, the dark gives way to the app, and the phone settles while the
+/* Homepage opening sequence. The scroll position drives everything: the blue banner closes down to the phone's
+   screen, the phone's frame arrives round it, the blue gives way to the app, and the phone settles while the
    swing film plays behind. With reduced motion the page head never sets "enter-on", so nothing here runs and
    the two banners stay as stills. */
 (function () {
@@ -52,19 +52,21 @@
     var r = sec.getBoundingClientRect();
     var p = clamp(-r.top / Math.max(1, sec.offsetHeight - H));
 
-    /* the header sits clear over the sequence, and goes back to its own bar after it (or when the menu is open) */
-    var over = r.bottom > headH && toggle.getAttribute('aria-expanded') !== 'true';
-    if (over !== wasOver) {
-      wasOver = over;
-      header.toggleAttribute('data-over', over);
-      if (theme) theme.content = over ? '#0D0C10' : themeLight;
-    }
-    if (r.bottom < -50) return;
-
     var s = inOut(seg(p, 0, .5));                      // the banner closing down to the screen
     var k = 1.12 - .12 * out(seg(p, .5, .9));          // the phone settling back
     var x = base.cx + (base.x - base.cx) * k, y = base.cy + (base.y - base.cy) * k;
-    var gone = seg(p, .52, .66);                       // the dark giving way to the app
+    var gone = seg(p, .52, .66);                       // the blue giving way to the app
+
+    /* the header sits clear over the sequence: dark type while the blue banner is behind it ("sky"), light once
+       the banner's top edge has passed and the film shows ("film"); it goes back to its own bar afterwards
+       (or when the menu is open) */
+    var over = r.bottom > headH && toggle.getAttribute('aria-expanded') !== 'true' ? (mix(0, y, s) < headH * .5 ? 'sky' : 'film') : '';
+    if (over !== wasOver) {
+      wasOver = over;
+      if (over) header.setAttribute('data-over', over); else header.removeAttribute('data-over');
+      if (theme) theme.content = over === 'sky' ? '#BDD5E5' : over ? '#0D0C10' : themeLight;
+    }
+    if (r.bottom < -50) return;
 
     panel.style.left = mix(0, x, s) + 'px';
     panel.style.top = mix(0, y, s) + 'px';

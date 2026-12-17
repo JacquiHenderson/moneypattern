@@ -1,19 +1,19 @@
-/* Homepage only: the opening sequence. A dark banner carries the headline; on scroll it closes down into the
+/* Homepage only: the opening sequence. A sky-blue banner carries the headline; on scroll it closes down into the
    phone's screen, the app starts up inside it, and the swing film plays behind. The moving version is switched
    on by the "enter-on" class (set in the page head). Without it, and under reduced motion, the two banners
    simply sit one above the other, as stills. */
 
-.enter{--ehead:90px;--edark:#0D0C10;background:var(--edark);color:var(--light)}
+.enter{--ehead:90px;--esky:#BDD5E5;background:var(--esky);color:var(--ink)}
 
-/* ---------- Banner 1: the headline on the dark still ---------- */
-.enter-dark,.enter-panel{background:var(--edark) url("/assets/home/enter-dark.jpg?v=1") center/cover no-repeat}
-.enter-dark{position:relative;display:grid;place-items:center;min-height:min(100vh,780px);padding:72px var(--gutter) 88px}
+/* ---------- Banner 1: the headline on flat sky blue ---------- */
+.enter-lead,.enter-panel{background:var(--esky)}
+.enter-lead{position:relative;display:grid;place-items:center;min-height:min(100vh,780px);padding:72px var(--gutter) 88px}
 .enter-words{display:flex;flex-direction:column;align-items:center;gap:26px;max-width:1080px;text-align:center}
-.enter .eyebrow{color:rgba(244,241,234,.72)}
+.enter .eyebrow{color:rgba(34,26,31,.74)}
 .enter h1{font:500 clamp(40px,6.4vw,96px)/1.02 var(--sans);letter-spacing:-.035em;text-wrap:balance}
-.enter .lede{max-width:660px;color:rgba(244,241,234,.8)}
+.enter .lede{max-width:660px;color:rgba(34,26,31,.84)}
 .enter .btn{margin-top:10px}
-.enter-cue{display:none;position:absolute;left:0;right:0;bottom:30px;font:400 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;text-align:center;color:rgba(244,241,234,.72)}
+.enter-cue{display:none;position:absolute;left:0;right:0;bottom:30px;font:400 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;text-align:center;color:rgba(34,26,31,.74)}
 .enter-cue span{display:inline-block;margin-left:6px;animation:enterCue 1.8s ease-in-out infinite}
 @keyframes enterCue{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
 .enter-panel{display:none}
@@ -42,17 +42,22 @@
 .enter-app{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
 
 /* ---------- The moving version: one pinned screen, driven by the scroll ---------- */
+/* The header sits clear over the sequence. On the blue banner it keeps its dark type, and its blue button turns
+   plum so it still shows; once the film is behind it ("film"), the type turns light and the button goes back to blue. */
 .enter-on .site-header{position:fixed;left:0;right:0;transition:background-color .3s,box-shadow .25s}
+.enter-on .site-header .wordmark,.enter-on .site-header .nav a,.enter-on .site-header .bar .btn{transition:color .25s,background-color .25s}
+.enter-on .site-header .menu-toggle span{transition:transform .25s,background-color .25s}
 .enter-on .site-header[data-over]{background:transparent;box-shadow:none}
-.enter-on .site-header[data-over] .wordmark,
-.enter-on .site-header[data-over] .nav a{color:var(--light)}
-.enter-on .site-header[data-over] .menu-toggle span{background:var(--light)}
+.enter-on .site-header[data-over="sky"] .bar .btn-blue{background:var(--plum);color:var(--light)}
+.enter-on .site-header[data-over="film"] .wordmark,
+.enter-on .site-header[data-over="film"] .nav a{color:var(--light)}
+.enter-on .site-header[data-over="film"] .menu-toggle span{background:var(--light)}
 
 .enter-on .enter{height:300vh}
 .enter-on .enter-pin{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden}
 .enter-on .enter-panel{display:block;position:absolute;z-index:2;left:0;top:0;width:100%;height:100%;will-change:left,top,width,height}
-.enter-on .enter-dark{position:absolute;z-index:3;inset:0;min-height:0;padding:calc(var(--ehead) + 16px) var(--gutter) 72px;background:none}
-.enter-on .enter.is-in .enter-dark{visibility:hidden}
+.enter-on .enter-lead{position:absolute;z-index:3;inset:0;min-height:0;padding:calc(var(--ehead) + 16px) var(--gutter) 72px;background:none}
+.enter-on .enter.is-in .enter-lead{visibility:hidden}
 .enter-on .enter-words{will-change:opacity,transform}
 .enter-on .enter-cue{display:block}
 .enter-on .enter-scene{position:absolute;z-index:1;inset:0;padding:calc(var(--ehead) + 12px) var(--gutter) 36px}
@@ -61,7 +66,7 @@
 /* ---------- Narrower and shorter screens ---------- */
 @media (max-width:900px){
   .enter{--ehead:68px}
-  .enter-dark{padding-block:64px 72px}
+  .enter-lead{padding-block:64px 72px}
   .enter-words{gap:22px}
   .enter-swing{object-position:68% 50%}
 }
@@ -69,7 +74,7 @@
   .enter h1 br{display:none}
   .enter .btn{width:100%}
   .enter-words{gap:18px}
-  .enter-on .enter-dark{padding-bottom:56px}
+  .enter-on .enter-lead{padding-bottom:56px}
   .enter-cue{bottom:20px}
 }
 /* short screens: keep the words inside the pinned banner */
@@ -81,7 +86,7 @@
 }
 @media (max-height:600px){
   .enter-on .enter-cue{display:none}
-  .enter-on .enter-dark{padding-bottom:20px}
+  .enter-on .enter-lead{padding-bottom:20px}
 }
 @media (prefers-reduced-motion:reduce){
   .enter-cue span{animation:none}
