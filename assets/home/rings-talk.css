@@ -1,17 +1,31 @@
 /* Homepage only, "Meet Rai": Rai says three things. Each comes up in its own speech bubble, in large type, with
-   Rai's mark in a round disc under the bubble's square corner; the mark keeps time with the words while Rai
-   talks (rings-talk.js). Without the script, and under reduced motion, the three bubbles sit one under another
-   with the mark, still, beneath them. */
+   Rai's mark under the bubble's square corner; the mark keeps time with the words while Rai talks
+   (rings-talk.js). Without the script, and under reduced motion, the three bubbles sit one under another with
+   the mark, still, beneath them. */
 
-.rai-talk{display:flex;flex-direction:column;align-items:flex-start;gap:14px;width:100%;max-width:600px}
+/* --d is how wide the rings of Rai's mark are drawn */
+.rai-talk{--d:clamp(60px,5.3vw,74px);display:flex;flex-direction:column;align-items:flex-start;gap:14px;width:100%;max-width:600px}
+/* The bubble is a pane of glass on the plum, as the panels in the app are: clear, lit from the top edge, with a
+   fine light rim */
 .rai-line{padding:clamp(22px,2.5vw,36px) clamp(24px,2.64vw,38px);border-radius:clamp(26px,2.64vw,38px);border-bottom-left-radius:0;
-  background:rgba(243,238,229,.95);color:var(--ink);font-size:clamp(20px,1.8vw,26px);line-height:1.4;letter-spacing:-.012em}
-/* the disc is 60 to 76px and the mark is drawn at 55 to 70px in it: the brandmark's version M (48 to 95px) */
+  background:radial-gradient(130% 100% at 50% 0%,rgba(255,236,244,.2) 0%,rgba(255,236,244,.09) 55%,rgba(255,236,244,.05) 100%);
+  box-shadow:inset 0 0 0 1px rgba(244,241,234,.2),inset 0 1px 0 rgba(255,255,255,.3),0 20px 44px rgba(10,4,8,.14);
+  color:var(--light);font-size:clamp(20px,1.8vw,26px);line-height:1.4;letter-spacing:-.012em}
+
+/* Rai's mark stands on the plum with nothing behind it ("is-bare"), its rings as wide as the round disc that
+   used to hold it. The mark's own box is wider than its rings (they fill 78% of it), so the box is let out past
+   the column by that margin and the rings line up with the bubble's edge. The box is 77 to 95px: the
+   brandmark's version M (48 to 95px). */
+.rai-voice.is-bare{flex:none;display:grid;place-items:center;width:calc(var(--d) / .78);aspect-ratio:1;
+  margin:calc(clamp(0px,.5vw,8px) - var(--d) * .141) calc(var(--d) * -.141) calc(var(--d) * -.141)}
+.rai-voice.is-bare img,.rai-voice.is-bare svg{width:100%;height:100%}
+/* How the mark stood before, in a cream disc: for a page a browser kept from then */
 .rai-voice{flex:none;display:grid;place-items:center;width:clamp(60px,5.3vw,76px);aspect-ratio:1;margin-top:clamp(0px,.5vw,8px);border-radius:50%;background:rgba(243,238,229,.95)}
 .rai-voice img,.rai-voice svg{width:92%;height:92%}
+.rai-voice.is-bare{border-radius:0;background:none}
 
 /* ---------- With the script: one message at a time ---------- */
-/* Every message, with a disc of its own, lies in the same cell, so the block is as tall as the longest one and
+/* Every message, with a mark of its own, lies in the same cell, so the block is as tall as the longest one and
    nothing below it moves; each sits in the middle of that height, and only the one being said shows. */
 .rai-talk.is-live{display:grid;gap:0}
 .rai-turn{grid-area:1/1;align-self:center;display:flex;flex-direction:column;align-items:flex-start;gap:14px;
@@ -22,6 +36,7 @@
 /* Where the section is one column but the screen is still wide, the bubble has room for larger type than the
    narrow two-column layout just above it */
 @media (min-width:601px) and (max-width:900px){
+  .rai-talk{--d:70px}
   .rai-line{font-size:24px}
   .rai-voice{width:70px}
 }

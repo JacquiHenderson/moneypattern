@@ -10,12 +10,13 @@
   var lines = [].slice.call(root.querySelectorAll('.rai-line'));
   if (!lines.length) return;
 
-  /* The brandmark (rings v3, version M, for light backgrounds): 60 straight spokes of one length in a 1000 box,
-     numbered clockwise from the top. At rest it is drawn exactly as the brand file draws it. */
+  /* The brandmark (rings v3, version M, in its colours for plum): 60 straight spokes of one length in a 1000
+     box, numbered clockwise from the top. At rest it is drawn exactly as the brand file draws it, without the
+     file's plum tile, since it stands on the plum of the section. */
   var NS = 'http://www.w3.org/2000/svg';
   var N = 60, C = 500, R0 = 177.31, R1 = 390.08, SW = 14.18;
-  var INK = { p: ['#461A30', '0.38'], b: ['#5E8EBE', null], r: ['#B96069', null] };
-  var MIX = 'pppbbbbpbbbbpbbbbppppppppppppppbprrrrrrrrrpppppppprppppppppp';
+  var INK = { p: ['#BCACAE', null], b: ['#A5D1F0', null], r: ['#D6A19F', null] };
+  var MIX = 'pppbbbbpbbbbpbbbbppppppppppppppbprrrpprprrpppppppprppppppppp';
   var SIN = [], COS = [], k;
   for (k = 0; k < N; k++) { SIN.push(Math.sin(k / N * Math.PI * 2)); COS.push(-Math.cos(k / N * Math.PI * 2)); }
 
@@ -68,12 +69,12 @@
   function clamp(x) { return Math.max(0, Math.min(1, x)); }
   function ease(t) { return t * t * (3 - 2 * t); }
 
-  // Each message gets a disc and a mark of its own, so the disc sits under its own bubble
+  // Each message gets a mark of its own, so the mark sits under its own bubble
   var still = root.querySelector('.rai-voice');
   var turns = lines.map(function (p) {
     var turn = document.createElement('div'), disc = document.createElement('span'), m = mark();
     turn.className = 'rai-turn';
-    disc.className = 'rai-voice'; disc.setAttribute('aria-hidden', 'true');
+    disc.className = 'rai-voice is-bare'; disc.setAttribute('aria-hidden', 'true');
     root.insertBefore(turn, p);
     turn.appendChild(p); disc.appendChild(m.svg); turn.appendChild(disc);
     draw(m.spokes, whole);
