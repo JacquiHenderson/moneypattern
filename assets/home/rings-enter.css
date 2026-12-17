@@ -14,7 +14,8 @@
 :is(.enter-lead,.enter-dark){position:relative;display:grid;place-items:center;min-height:min(100vh,780px);padding:72px var(--gutter) 88px}
 .enter-words{display:flex;flex-direction:column;align-items:center;gap:26px;max-width:1080px;text-align:center}
 .enter .eyebrow{color:rgba(34,26,31,.74)}
-.enter h1{font:500 clamp(40px,6.4vw,96px)/1.02 var(--sans);letter-spacing:-.035em;text-wrap:balance}
+/* the headline is set as the heading of the blue "peer-reviewed" band further down is (.band h2 in rings-home.css) */
+.enter h1{font:500 clamp(31px,4.45vw,64px)/1.04 var(--sans);letter-spacing:-.03em;text-wrap:balance}
 .enter .lede{max-width:660px;color:rgba(34,26,31,.84)}
 .enter .btn{margin-top:10px}
 .enter-words .btn-blue{background:var(--plum);color:var(--light)}
@@ -111,7 +112,7 @@
 }
 /* short screens: keep the words inside the pinned banner */
 @media (max-height:700px){
-  .enter-on .enter h1{font-size:clamp(34px,min(6.4vw,9.5vh),96px)}
+  .enter-on .enter h1{font-size:clamp(31px,min(4.45vw,9.5vh),64px)}
   .enter-on .enter .lede{font-size:15px;line-height:1.45}
   .enter-on .enter-words{gap:14px}
   .enter-on .enter .btn{margin-top:4px}
