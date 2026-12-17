@@ -217,6 +217,8 @@ b{font-weight:500}
 .band .link{font-size:16px}
 
 /* ---------- Membership ---------- */
+/* "Plans" in the menu lands here: the section stops a little short of the header */
+#plans{scroll-margin-top:32px}
 .member{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,5.56vw,80px);align-items:start}
 .member>*{min-width:0}
 .pick{display:flex;flex-direction:column;gap:14px}
