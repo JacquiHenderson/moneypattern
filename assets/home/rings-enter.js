@@ -1,7 +1,7 @@
 /* Homepage opening sequence. The scroll position drives everything. The blue banner is the phone's own screen,
    with the phone held so close that the screen fills the window. Scrolling draws the phone back: its edges come
    in from the sides, leaning a little as they do, the words blur away, the blue gives way to the app, and the
-   phone lands at its resting size while the marina film plays behind, starting at her heels as the banner opens
+   phone lands at its resting size while the marina film plays behind, starting at her knees as the banner opens
    on to it. With reduced motion the page head never sets "enter-on", so nothing here runs and the two banners
    stay as stills. */
 (function () {
@@ -79,11 +79,11 @@
   }
 
   /* On wide screens the film stands taller than the banner and is held a little above its middle, which leaves
-     its bottom edge out of view. For the film's opening steps it is lowered on to that edge, so her heels show,
-     and it rises again as the camera does, a little over three seconds in. ("--drop" is only used by the wide
-     layout.) */
+     its bottom edge out of view. The film opens as the camera lifts from her knees, so for its first moments it
+     is held lower, keeping her legs in the picture, and it rises as the camera does. ("--drop" is only used by
+     the wide layout.) */
   function tilt() {
-    var d = Math.round(Math.min(0, H / 2 - .58 * filmH) * (1 - inOut(seg(swing.currentTime || 0, 2.9, 4.7))));
+    var d = Math.round(Math.min(0, H / 2 - .58 * filmH) * (1 - inOut(seg(swing.currentTime || 0, -1.1, .7))));
     if (d !== drop) { drop = d; swing.style.setProperty('--drop', d + 'px'); }
   }
   function step() { tilt(); if (swingOn && onScreen) requestAnimationFrame(step); else following = false; }
@@ -140,9 +140,9 @@
     if (z >= .72 && !appOn && onScreen) { appOn = true; play(app); }
     else if (z < .5 && appOn) { appOn = false; app.pause(); try { app.currentTime = 0; } catch (e) {} }
 
-    /* and the film starts from her heels each time the banner opens on to it: once the screen's edge has drawn
-       far enough in from the left to show them (on upright screens she is out of the picture, and it simply
-       starts part of the way through) */
+    /* and the film starts from its opening, at her knees, each time the banner opens on to it: once the screen's
+       edge has drawn far enough in from the left to show her (on upright screens she is out of the picture, and
+       it simply starts part of the way through) */
     if ((left > .15 * W || z >= .45) && !swingOn && onScreen) { swingOn = true; play(swing); follow(); }
     else if (z < .03 && swingOn) { swingOn = false; swing.pause(); try { swing.currentTime = 0; } catch (e) {} tilt(); }
   }

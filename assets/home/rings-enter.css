@@ -38,9 +38,9 @@
 .enter-scene{position:relative;display:grid;place-items:center;overflow:hidden;padding:88px var(--gutter);background:#5F8FBE}
 /* The woman walks up the middle of the frame, which is where the phone stands. So the film is held by its right
    edge: on wide screens it is enlarged by just enough to bring her out to the left of the phone, and on upright
-   ones, where there is no room beside the phone, it shows the masts and sky to her right. The film opens on her
-   heels, at the bottom of its frame, which the wide layout leaves out of view: the script lowers the film on to
-   its bottom edge for those steps ("--drop") and lets it rise again. */
+   ones, where there is no room beside the phone, it shows the masts and sky to her right. The film opens as the camera
+   lifts from her knees, low in its frame, where the wide layout shows less: the script holds the film lower for
+   those first moments ("--drop") and lets it rise again. */
 .enter-swing{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:100% 50%}
 @media (min-aspect-ratio:6/5){
   .enter-swing{inset:50% 0 auto auto;width:calc(119% + 452px);height:auto;min-height:120%;aspect-ratio:16/9;transform:translateY(calc(-42% + var(--drop,0px)))}
