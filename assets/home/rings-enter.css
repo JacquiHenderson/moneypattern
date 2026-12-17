@@ -1,5 +1,5 @@
 /* Homepage only: the opening sequence. A sky-blue banner carries the headline; on scroll it closes down into the
-   phone's screen, the app starts up inside it, and the swing film plays behind. The moving version is switched
+   phone's screen, the app starts up inside it, and the marina film plays behind. The moving version is switched
    on by the "enter-on" class (set in the page head). Without it, and under reduced motion, the two banners
    simply sit one above the other, as stills. */
 
@@ -17,24 +17,33 @@
 .enter .lede{max-width:660px;color:rgba(34,26,31,.84)}
 .enter .btn{margin-top:10px}
 .enter-words .btn-blue{background:var(--plum);color:var(--light)}
-/* The scroll cue, under the headline: the word, and the icon's ring of spokes on its plum tile with an arrow in
-   the centre. The arrow drops through and comes back in from above, while a light runs down the spokes with it.
-   It only shows in the moving version, where there is a sequence to scroll through. */
+/* The scroll cue, under the headline: the word, and Rai's ring of spokes at the same size as the word, with an
+   arrow in the centre. The arrow drops through and comes back in from above, while the plum spokes darken from the
+   top of the ring to the bottom with it. It only shows in the moving version, where there is a sequence to scroll
+   through. */
 /* ".enter-cue" was the old cue at the foot of the banner; a page kept from then should not show it unstyled */
 .enter-cue{display:none}
-.enter-scroll{display:none;align-items:center;gap:16px;margin-top:22px;padding:0;border:0;background:none;font:500 20px/1 var(--sans);letter-spacing:-.01em;cursor:pointer}
-.scroll-mark{flex:none;display:block;width:56px;height:56px;overflow:hidden}
-.scroll-spokes line{opacity:.5;animation:scrollSpoke 2.4s ease-in-out infinite;animation-delay:calc(var(--t) * .8s + .1s)}
+.enter-scroll{display:none;align-items:center;gap:.42em;margin-top:8px;padding:10px 12px;border:0;background:none;font:500 24px/1 var(--sans);letter-spacing:-.015em;cursor:pointer}
+.scroll-mark{flex:none;display:block;width:1.3em;height:1.3em;overflow:hidden}
+.scroll-spokes line[stroke-opacity]{animation:scrollSpoke 2.4s ease-in-out infinite;animation-delay:calc(var(--t) * .8s + .1s)}
 .scroll-arrow{animation:scrollArrow 2.4s cubic-bezier(.5,0,.3,1) infinite}
-@keyframes scrollSpoke{0%,46%,100%{opacity:.5}16%{opacity:1}}
+@keyframes scrollSpoke{0%,46%,100%{stroke-opacity:.38}16%{stroke-opacity:1}}
 @keyframes scrollArrow{0%{transform:translateY(-64px);opacity:0}22%,52%{transform:none;opacity:1}78%,100%{transform:translateY(64px);opacity:0}}
 .enter-panel{display:none}
 
-/* ---------- Banner 2: the swing film, with the app in the phone ---------- */
-.enter-scene{position:relative;display:grid;place-items:center;overflow:hidden;padding:88px var(--gutter);background:#3A2412}
-.enter-swing{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+/* ---------- Banner 2: the marina film, with the app in the phone ---------- */
+/* (the film keeps the class and file name "enter-swing" from the swing film it replaced, so a page a browser kept
+   from then still finds it) */
+.enter-scene{position:relative;display:grid;place-items:center;overflow:hidden;padding:88px var(--gutter);background:#5F8FBE}
+/* The woman walks up the middle of the frame, which is where the phone stands. So the film is held by its right
+   edge: on wide screens it is enlarged by just enough to bring her out to the left of the phone, and on upright
+   ones, where there is no room beside the phone, it shows the masts and sky to her right. */
+.enter-swing{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:100% 50%}
+@media (min-aspect-ratio:6/5){
+  .enter-swing{inset:50% 0 auto auto;width:calc(119% + 452px);height:auto;min-height:120%;aspect-ratio:1352/760;transform:translateY(-42%)}
+}
 /* a little shade at the top keeps the header readable over the sky */
-.enter-scene::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:220px;background:linear-gradient(rgba(18,10,8,.6),rgba(18,10,8,0));pointer-events:none}
+.enter-scene::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:220px;background:linear-gradient(rgba(12,24,44,.5),rgba(12,24,44,0));pointer-events:none}
 /* The phone is drawn as an iPhone: a titanium band, the black border round the glass and the side buttons.
    The status bar and the island belong to the app film, so only the camera's lens is added on top. */
 .enter-phone{position:relative;z-index:2;--pw:min(300px,68vw);--band:calc(var(--pw) * .012);border-radius:calc(var(--pw) * .164);
@@ -80,15 +89,13 @@
   .enter{--ehead:68px}
   :is(.enter-lead,.enter-dark){padding-block:64px 72px}
   .enter-words{gap:22px}
-  .enter-swing{object-position:68% 50%}
 }
 @media (max-width:600px){
   .enter h1 br{display:none}
   .enter .btn{width:100%}
   .enter-words{gap:18px}
   .enter-on :is(.enter-lead,.enter-dark){padding-bottom:56px}
-  .enter-scroll{gap:14px;margin-top:16px;font-size:18px}
-  .scroll-mark{width:52px;height:52px}
+  .enter-scroll{margin-top:4px;font-size:21px}
 }
 /* short screens: keep the words inside the pinned banner */
 @media (max-height:700px){
@@ -102,5 +109,4 @@
 }
 @media (prefers-reduced-motion:reduce){
   .scroll-spokes line,.scroll-arrow{animation:none}
-  .scroll-spokes line{opacity:1}
 }
