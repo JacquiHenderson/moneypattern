@@ -1,0 +1,27 @@
+/* Homepage only, "Meet Rai": Rai says three things. Each comes up in its own speech bubble, in large type, with
+   Rai's mark in a round disc under the bubble's square corner; the mark keeps time with the words while Rai
+   talks (rings-talk.js). Without the script, and under reduced motion, the three bubbles sit one under another
+   with the mark, still, beneath them. */
+
+.rai-talk{display:flex;flex-direction:column;align-items:flex-start;gap:14px;width:100%;max-width:600px}
+.rai-line{padding:clamp(22px,2.5vw,36px) clamp(24px,2.64vw,38px);border-radius:clamp(26px,2.64vw,38px);border-bottom-left-radius:0;
+  background:rgba(243,238,229,.95);color:var(--ink);font-size:clamp(20px,1.8vw,26px);line-height:1.4;letter-spacing:-.012em}
+/* the disc is 60 to 76px and the mark is drawn at 55 to 70px in it: the brandmark's version M (48 to 95px) */
+.rai-voice{flex:none;display:grid;place-items:center;width:clamp(60px,5.3vw,76px);aspect-ratio:1;margin-top:clamp(0px,.5vw,8px);border-radius:50%;background:rgba(243,238,229,.95)}
+.rai-voice img,.rai-voice svg{width:92%;height:92%}
+
+/* ---------- With the script: one message at a time ---------- */
+/* Every message, with a disc of its own, lies in the same cell, so the block is as tall as the longest one and
+   nothing below it moves; each sits in the middle of that height, and only the one being said shows. */
+.rai-talk.is-live{display:grid;gap:0}
+.rai-turn{grid-area:1/1;align-self:center;display:flex;flex-direction:column;align-items:flex-start;gap:14px;
+  opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.rai-turn.is-on{opacity:1;transform:none;pointer-events:auto}
+.rai-turn .rai-line{width:100%}
+
+/* Where the section is one column but the screen is still wide, the bubble has room for larger type than the
+   narrow two-column layout just above it */
+@media (min-width:601px) and (max-width:900px){
+  .rai-line{font-size:24px}
+  .rai-voice{width:70px}
+}

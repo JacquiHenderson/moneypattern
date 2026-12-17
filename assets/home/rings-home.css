@@ -123,6 +123,8 @@ b{font-weight:500}
 .week-phone.is-film{margin-bottom:30px}
 .week-phone.is-film .phone-screen{aspect-ratio:588/1272;transform:translateZ(0)}
 .week-phone.is-film .notif{bottom:-30px;background:#2E1A25}
+/* "is-alone": the phone without the notification, so no room is kept under it */
+.week-phone.is-film.is-alone{margin-bottom:0}
 .week-phone .phone-video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
 .chat{position:absolute;inset:0;display:flex;flex-direction:column;padding:62px 14px 14px;background:radial-gradient(120% 55% at 50% 26%,#3B1D2D 0%,#2A1822 62%,#22131C 100%);color:var(--light)}
 .chat::before{content:"";position:absolute;top:9px;left:50%;width:88px;height:26px;margin-left:-44px;border-radius:14px;background:#0F090C}

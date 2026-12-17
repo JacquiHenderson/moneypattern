@@ -17,14 +17,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/home/rings-home.css?v=5">
+<link rel="stylesheet" href="/assets/home/rings-home.css?v=6">
 <link rel="stylesheet" href="/assets/home/rings-enter.css?v=10">
+<link rel="stylesheet" href="/assets/home/rings-talk.css?v=1">
 <!-- the opening sequence moves only where motion is welcome; otherwise its two banners stay as stills -->
 <script>if(window.matchMedia&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window&&'MutationObserver' in window)document.documentElement.classList.add('enter-on')</script>
 <!-- flow.js is shared with the other pages: it runs the menu and the waitlist pop-up -->
 <script src="/assets/home/flow.js?v=14" defer></script>
 <script src="/assets/home/rings-home.js?v=3" defer></script>
 <script src="/assets/home/rings-enter.js?v=7" defer></script>
+<script src="/assets/home/rings-talk.js?v=1" defer></script>
 </head>
 <body>
 
@@ -57,7 +59,6 @@
       <div class="enter-panel" aria-hidden="true"></div>
       <div class="enter-lead">
         <div class="enter-words">
-          <p class="eyebrow">The money app for how you really behave</p>
           <h1>Money isn’t just math.<br> It’s behavior.</h1>
           <p class="lede">MoneyPattern is an all-in-one financial psychology, coaching, and personal finance app that shows the generational pattern behind how you save, spend and invest.</p>
           <!-- the scroll cue: Rai's ring of spokes, as drawn for light grounds, with an arrow dropping through its centre; pressing it plays the sequence -->
@@ -66,7 +67,7 @@
       </div>
       <div class="enter-scene" aria-hidden="true">
         <video class="enter-swing" muted loop playsinline preload="none" tabindex="-1" poster="/assets/home/enter-swing.jpg?v=4" data-start="/assets/home/enter-swing-start.jpg?v=3"><source src="/assets/home/enter-swing.mp4?v=5" type="video/mp4"></video>
-        <div class="phone enter-phone"><i class="ip-btn ip-action"></i><i class="ip-btn ip-up"></i><i class="ip-btn ip-down"></i><i class="ip-btn ip-side"></i><div class="phone-screen"><video class="enter-app" muted loop playsinline preload="none" tabindex="-1" poster="/assets/home/enter-app.jpg?v=1" width="588" height="1272"><source src="/assets/home/enter-app.mp4?v=2" type="video/mp4"></video></div></div>
+        <div class="phone enter-phone"><i class="ip-btn ip-action"></i><i class="ip-btn ip-up"></i><i class="ip-btn ip-down"></i><i class="ip-btn ip-side"></i><div class="phone-screen"><video class="enter-app" muted loop playsinline preload="none" tabindex="-1" poster="/assets/home/enter-app.jpg?v=1" width="588" height="1272"><source src="/assets/home/enter-app.mp4?v=3" type="video/mp4"></video></div></div>
       </div>
     </div>
   </section>
@@ -106,7 +107,7 @@
     </div>
   </section>
 
-  <!-- 3. HOW IT WORKS: the phone plays a recorded chat with Rai (flow.js runs it while it is on screen); the list and Rai's notification move through the week (rings-home.js) -->
+  <!-- 3. HOW IT WORKS: the phone plays a recorded chat with Rai (flow.js runs it while it is on screen); the list moves through the week (rings-home.js) -->
   <section class="sec plum">
     <div class="sec-in week" data-week>
       <div class="week-copy">
@@ -128,24 +129,12 @@
         </div>
       </div>
 
-      <div class="week-phone is-film" role="img" aria-label="A phone showing a chat with Rai, your money coach: asked “Why do I spend money when I’m feeling stressed?”, Rai suggests one habit, waiting ten minutes before an unplanned purchase, and it is set. Over it, Rai’s messages through the week. Monday 9:41: Payday’s in. Move $450 to your safety net before the weekend? Friday 7:30pm: Leave the next nonessential purchase until tomorrow. Sunday 10:00: Three moves this week. Your safety net is up $1,800.">
+      <div class="week-phone is-film is-alone" role="img" aria-label="A phone showing a chat with Rai, your money coach: asked “Why do I spend money when I’m feeling stressed?”, Rai suggests one habit, waiting ten minutes before an unplanned purchase, and it is set.">
         <div class="phone" aria-hidden="true">
           <div class="phone-screen">
             <video class="phone-video" muted loop playsinline preload="metadata" poster="/assets/home/rai-dark.jpg?v=1" width="588" height="1272">
               <source src="/assets/home/rai-dark.mp4?v=1" type="video/mp4">
             </video>
-          </div>
-        </div>
-        <!-- Rai's notification, over the foot of the phone -->
-        <div class="notif" aria-hidden="true">
-          <img class="mark" src="/assets/brand/rings-s-plum-tile.svg" alt="" width="36" height="36">
-          <div class="notif-in">
-            <p class="notif-top"><b>Rai</b><span>now</span></p>
-            <div class="notes">
-              <p class="is-on">Payday’s in. Move $450 to your safety net before the&nbsp;weekend?</p>
-              <p>Leave the next nonessential purchase until tomorrow. See how you feel about it&nbsp;then.</p>
-              <p>Three moves this week. Your safety net is up&nbsp;$1,800.</p>
-            </div>
           </div>
         </div>
       </div>
@@ -190,13 +179,12 @@
         <p class="lede">Meet Rai, your AI money coach. With your accounts linked, Rai helps you spot your pattern in everyday moments and choose one next&nbsp;move.</p>
         <a class="btn btn-blue" href="https://43dulg.share-na2.hsforms.com/22HLqO_w1Su-4HiJ_sy_uVg" target="_blank" rel="noopener" data-signup="Join the waitlist">Discover your MoneyPattern <span aria-hidden="true">→</span></a>
       </div>
-      <div class="rai-card">
-        <div class="rai-who">
-          <img class="mark" src="/assets/brand/rings-s-plum-tile.svg" alt="" width="40" height="40">
-          <p><b>Rai</b>AI money coach</p>
-          <span class="tag">Payday</span>
-        </div>
-        <p class="rai-msg">$340 in 48 hours after payday. If spending is a way to switch off after a busy week, it makes sense that it feels appealing. Leave the next nonessential purchase until tomorrow. See how you feel about it&nbsp;then.</p>
+      <!-- Rai talks: three messages, one at a time, each in its speech bubble; under the bubble Rai's mark keeps time with the words (rings-talk.js). Without the script the three sit one under another, the mark still. -->
+      <div class="rai-talk" data-rai-talk>
+        <p class="rai-line">Hey Alex, let’s start with what’s working for you. Saving discipline is what carries&nbsp;you.</p>
+        <p class="rai-line">Stress wants a quick reward. Saw that Amazon checkout at 11:11pm. Cheeky. Next time, sleep on it before you&nbsp;tap.</p>
+        <p class="rai-line">Markets dipped 3%. Panic wants a fast exit. Steady. Close the app and let it pass before you&nbsp;trade.</p>
+        <span class="rai-voice" aria-hidden="true"><img src="/assets/brand/rings-m-on-light.svg" alt="" width="64" height="64"></span>
       </div>
     </div>
   </section>
@@ -220,7 +208,7 @@
   <!-- 7. THE METHOD -->
   <section class="sec band">
     <div class="sec-in">
-      <h2>MoneyPattern is built on a peer-reviewed behavioral finance method used by financial&nbsp;advisers.</h2>
+      <h2>MoneyPattern is built on peer-reviewed behavioral finance used by financial&nbsp;advisers.</h2>
       <a class="link" href="/about">The thinking behind MoneyPattern <span aria-hidden="true">→</span></a>
     </div>
   </section>
