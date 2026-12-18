@@ -14,13 +14,22 @@
 
 /* ---------- 1. Why we started ---------- */
 .manifesto-in,.duo{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(40px,6.67vw,96px);align-items:start}
-/* the headline waits under the header while the letter scrolls past */
-.manifesto .title{position:sticky;top:128px}
+/* the headline, in the serif, waits under the header while the letter scrolls past */
+.manifesto .title{position:sticky;top:128px;font:400 clamp(34px,3.89vw,56px)/1.09 var(--serif);letter-spacing:-.015em}
 .manifesto-copy{display:flex;flex-direction:column;align-items:flex-start;gap:26px;max-width:720px;font-size:clamp(19px,1.67vw,24px);line-height:1.55}
-/* the two lines of the letter that are set large (".pull" is the homepage's, in rings-home.css) */
-.say{margin:12px 0;font:500 clamp(28px,2.78vw,40px)/1.06 var(--sans);letter-spacing:-.02em;text-wrap:balance}
+/* the two lines of the letter that are set large, in the serif (".pull" is the homepage's, in rings-home.css) */
+.say{margin:12px 0;font:400 clamp(27px,2.78vw,40px)/1.16 var(--serif);letter-spacing:-.015em;text-wrap:balance}
 .manifesto-copy .say:last-of-type{margin-bottom:0}
 .manifesto-copy .btn{margin-top:8px}
+/* The brandmark in its colours for a light ground, in the lower left-hand corner and running off the left and
+   the bottom edges ("has-ring" on the section; rings-home.js draws it). --mw is the width of its box: the rings
+   themselves reach .395 of that from the centre, and the centre stands .1775 of it in from the left edge and
+   .22 of it up from the bottom. The headline stops 48px short of the ring rather than riding over it. */
+.manifesto.has-ring{--mw:min(828px,57.5vw);position:relative;overflow:hidden;overflow:clip}
+.manifesto.has-ring .manifesto-in{position:relative;z-index:1}
+.manifesto-ring{position:absolute;left:calc(var(--mw) * -.3225);bottom:calc(var(--mw) * -.28);width:var(--mw);aspect-ratio:1}
+.manifesto-ring svg{display:block;width:100%;height:100%}
+.manifesto.has-ring .title{margin-bottom:calc(var(--mw) * .615 - var(--pad) + 48px)}
 
 /* ---------- 2. The team ---------- */
 .team{padding-top:24px}
@@ -55,10 +64,11 @@
 
 /* ---------- 5. The stone money of Yap ---------- */
 .yap-in{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(40px,5.56vw,80px);align-items:center}
-.yap-copy{display:flex;flex-direction:column;gap:18px;font-size:clamp(17px,1.25vw,18px);line-height:1.5;color:var(--soft-d)}
-.yap .eyebrow{color:var(--soft-d)}
+/* all of the copy is in the light colour at full strength, and "Why Rai?" follows on with no rule above it */
+.yap-copy{display:flex;flex-direction:column;gap:18px;font-size:clamp(17px,1.25vw,18px);line-height:1.5;color:var(--light)}
+.yap .eyebrow{color:var(--light)}
 .yap .title,.why-rai h3{color:var(--light)}
-.why-rai{display:flex;flex-direction:column;gap:14px;margin-top:8px;padding-top:24px;border-top:1px solid rgba(244,241,234,.3)}
+.why-rai{display:flex;flex-direction:column;gap:12px;margin-top:15px}
 .why-rai h3{font:500 clamp(24px,2.08vw,30px)/1.2 var(--sans);letter-spacing:-.01em}
 /* The brandmark in its colours for a plum ground, large and running off the right-hand edge ("is-ring" on the
    section; rings-home.js draws it). The copy keeps its column. */
@@ -115,6 +125,13 @@ html:has(dialog[open]){overflow:hidden}
 /* ---------- Phones: the bar that keeps the sign-up within reach ---------- */
 .sticky-cta{display:none}
 
+/* ---------- Wide screens: the lines of the letter and of the Yap story break where the design breaks them ----------
+   The page's "text-wrap:pretty" re-sets the end of a paragraph, which moves those breaks; here the lines simply
+   fill, and the last words of a few paragraphs are kept together in the markup (no-break spaces). */
+@media (min-width:1140px){
+  .manifesto-copy p:not(.say),.yap-copy p{text-wrap:wrap}
+}
+
 /* ---------- Narrower screens ---------- */
 @media (max-width:1100px){
   .rules>div{grid-template-columns:260px 1fr;gap:32px}
@@ -122,6 +139,9 @@ html:has(dialog[open]){overflow:hidden}
 @media (max-width:900px){
   .manifesto-in,.duo,.yap-in,.whynow-head,.about-close-in{grid-template-columns:1fr}
   .manifesto .title{position:static}
+  /* the ring keeps its corner, under the button, with room made for it at the foot of the section */
+  .manifesto.has-ring{--mw:min(560px,112vw);padding-bottom:calc(var(--mw) * .615 + 40px)}
+  .manifesto.has-ring .title{margin-bottom:0}
   .manifesto-in{gap:32px}
   .manifesto-copy{gap:18px;max-width:none}
   .say{margin:8px 0}
@@ -154,6 +174,8 @@ html:has(dialog[open]){overflow:hidden}
 }
 @media (max-width:600px){
   .manifesto-copy .btn,.about-close .btn{width:100%}
+  /* the serif is wider than the sans it replaced: on the narrowest phones the two large lines come down a size */
+  .say{font-size:clamp(23px,7.2vw,27px)}
   .about-photos{grid-template-columns:1fr;height:360px}
   .about-photos img+img{display:none}
   .person{padding:22px}

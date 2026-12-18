@@ -5,9 +5,11 @@
   var NS = 'http://www.w3.org/2000/svg';
   function clamp(x) { return Math.max(0, Math.min(1, x)); }
   function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  /* Tells fn whether el is on screen. A browser can report several crossings at once (Safari does after a quick
+     scroll on a phone): the last one is how things stand now. */
   function onScreen(el, threshold, fn) {
     if (!('IntersectionObserver' in window)) { fn(true); return; }
-    new IntersectionObserver(function (es) { fn(es[0].isIntersecting); }, { threshold: threshold }).observe(el);
+    new IntersectionObserver(function (es) { fn(es[es.length - 1].isIntersecting); }, { threshold: threshold }).observe(el);
   }
 
   /* ---------- Pattern rings ----------
