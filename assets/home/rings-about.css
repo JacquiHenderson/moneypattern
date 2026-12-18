@@ -51,6 +51,8 @@
 .person .role{margin-top:4px}
 .person-body{display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:1px solid var(--rule);font-size:15px;line-height:1.5}
 .person-quote{font:500 19px/1.3 var(--sans);letter-spacing:-.005em}
+/* "Read Rebecca's story": the founder's button, a size down for the card */
+.person .btn-line{align-self:flex-start;min-height:44px;margin-top:8px;padding:0 20px;font-size:15px}
 
 /* ---------- 3. Two photographs ---------- */
 .about-photos{display:grid;grid-template-columns:1fr 1fr;height:clamp(300px,33.34vw,640px)}
@@ -109,7 +111,7 @@
 .about-close-ring{justify-self:end;width:min(356px,100%);aspect-ratio:1;background:var(--cream)}
 .about-close-ring svg{width:100%;height:100%}
 
-/* ---------- Jacqui's letter (a dialog; flow.js opens and closes it) ---------- */
+/* ---------- Jacqui's letter, and Rebecca's (each a dialog; flow.js opens and closes them) ---------- */
 html:has(dialog[open]){overflow:hidden}
 .story{width:min(760px,calc(100vw - 24px));max-height:min(88vh,920px);padding:0;border:0;background:var(--page);color:var(--ink);overscroll-behavior:contain}
 .story::backdrop{background:rgba(23,12,18,.6);backdrop-filter:blur(6px)}
