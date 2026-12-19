@@ -46,6 +46,12 @@
 @media (min-aspect-ratio:6/5){
   .enter-swing{inset:50% 0 auto auto;width:calc(119% + 452px);height:auto;min-height:120%;aspect-ratio:16/9;transform:translateY(calc(-42% + var(--drop,0px)))}
 }
+/* On phones the film is moved across so that she stands behind the phone's right-hand edge, her face showing
+   beside it, instead of the masts alone. (On a phone held sideways the rule above sizes the film itself, and
+   this has no effect.) */
+@media (max-width:600px){
+  .enter-swing{object-position:32% 50%}
+}
 /* a little shade at the top keeps the header readable over the sky */
 .enter-scene::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:220px;background:linear-gradient(rgba(12,24,44,.5),rgba(12,24,44,0));pointer-events:none}
 /* The phone is drawn as an iPhone: a titanium band, the black border round the glass and the side buttons.
